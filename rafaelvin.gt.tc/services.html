@@ -1,0 +1,1174 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Servis & Estimasi Biaya – Hai,Bikers | GasService.id</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF5A1F',
+                            darkOrange: '#E0470E',
+                            lightOrange: '#FF7A45',
+                            dark: '#0B0F17',
+                            surface: '#131926',
+                            card: '#1A2234',
+                            border: '#28334D',
+                            muted: '#94A3B8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0B0F17;
+            color: #F1F5F9;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 flex flex-col min-h-screen selection:bg-brand-orange selection:text-white">
+
+    <!-- ============================================== -->
+    <!-- 1. TOP HEADER & NAVBAR                        -->
+    <!-- ============================================== -->
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-border/60 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Brand -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-darkOrange to-brand-orange flex items-center justify-center text-white shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-motorcycle text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-white group-hover:text-brand-orange transition-colors">
+                            Hai,<span class="text-brand-orange">Bikers</span>
+                        </span>
+                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">GasService.id</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">Home</a>
+                    <a href="about.html" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">About Us</a>
+                    <!-- Active State for Services -->
+                    <a href="services.html" class="text-sm font-semibold text-brand-orange flex items-center gap-1.5 border-b-2 border-brand-orange pb-0.5">
+                        <span>Services</span>
+                        <span class="px-1.5 py-0.2 bg-brand-orange text-[9px] font-bold text-white rounded">Lengkap</span>
+                    </a>
+                    <a href="bikeparts.html" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors flex items-center gap-1.5">
+                        <span>BikeParts</span>
+                        <span class="px-1.5 py-0.2 bg-brand-orange text-[9px] font-bold text-white rounded">Toko</span>
+                    </a>
+                    <a href="projects.html" class="text-sm font-medium text-slate-300 hover:text-brand-orange transition-colors">Projects</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <!-- Service Cart Button -->
+                    <button onclick="openBookingModal()" type="button" class="px-4 py-2.5 rounded-full bg-brand-surface hover:bg-brand-card text-slate-200 border border-brand-border flex items-center gap-2.5 transition-all relative group shadow-sm">
+                        <i class="fa-solid fa-toolbox text-brand-orange text-sm"></i>
+                        <span class="text-xs font-semibold">Paket Servis</span>
+                        <span id="navServiceBadge" class="w-5 h-5 bg-brand-orange text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-md">0</span>
+                    </button>
+                    <button onclick="openBookingModal()" class="px-5 py-2.5 rounded-full bg-brand-orange hover:bg-brand-darkOrange text-white text-sm font-semibold shadow-lg shadow-brand-orange/30 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Booking Servis</span>
+                    </button>
+                    <a href="https://wa.me/6288233284263" target="_blank" class="w-10 h-10 rounded-full bg-brand-surface hover:bg-brand-card flex items-center justify-center text-emerald-400 border border-brand-border" title="Chat WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button & Cart -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button onclick="openBookingModal()" type="button" class="w-9 h-9 rounded-full bg-brand-surface text-slate-300 border border-brand-border flex items-center justify-center relative">
+                        <i class="fa-solid fa-toolbox text-brand-orange text-xs"></i>
+                        <span id="navServiceBadgeMobile" class="absolute -top-1 -right-1 w-4 h-4 bg-brand-orange text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="openBookingModal()" class="px-3.5 py-1.5 rounded-full bg-brand-orange text-white text-xs font-semibold">
+                        Booking
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Toggle Menu" class="p-2 rounded-lg bg-brand-surface text-slate-300 hover:text-white border border-brand-border">
+                        <i class="fa-solid fa-bars text-lg" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-surface border-b border-brand-border px-4 pt-3 pb-6 space-y-3 transition-all">
+            <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-brand-card/30">Home</a>
+            <a href="about.html" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-brand-card/30">About Us</a>
+            <a href="services.html" class="block px-3 py-2 rounded-lg text-base font-semibold text-brand-orange bg-brand-card/50">Services (Layanan Lengkap)</a>
+            <a href="bikeparts.html" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-brand-card/30">BikeParts (Suku Cadang)</a>
+            <a href="projects.html" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-brand-card/30">Projects</a>
+            <div class="pt-2 flex items-center justify-between border-t border-brand-border/60">
+                <span class="text-xs text-slate-400">Hubungi langsung via WhatsApp:</span>
+                <a href="https://wa.me/6288233284263" target="_blank" class="text-xs font-semibold text-emerald-400 hover:underline flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Chat Mekanik
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- 2. HERO / PAGE BANNER                         -->
+    <!-- ============================================== -->
+    <section class="py-12 md:py-16 bg-gradient-to-b from-brand-surface/70 via-brand-dark to-brand-dark border-b border-brand-border/50 relative overflow-hidden">
+        <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-orange/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative space-y-4">
+            
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-xs font-semibold">
+                <i class="fa-solid fa-wrench text-[11px]"></i>
+                TRANSPARANSI BIAYA, ALAT PRESISI, BERGARANSI
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+                Paket Layanan Servis & <span class="text-brand-orange">Estimasi Biaya</span>
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+                Mulai dari servis berkala ringan, penanganan CVT gredek, perbaikan kelistrikan bodi, hingga overhaul mesin total. Tanpa biaya tersembunyi!
+            </p>
+
+            <div class="pt-2 flex flex-wrap justify-center gap-4">
+                <button onclick="openBookingModal()" class="px-6 py-3 rounded-full bg-brand-orange hover:bg-brand-darkOrange text-white font-bold text-xs sm:text-sm shadow-xl shadow-brand-orange/30 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Booking Jadwal Sekarang</span>
+                </button>
+                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Mau%20konsultasi%20kendala%20motor%20saya%20terlebih%20dahulu." target="_blank" class="px-6 py-3 rounded-full bg-brand-surface hover:bg-brand-card text-slate-200 border border-brand-border text-xs sm:text-sm font-semibold flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                    <span>Konsultasi Keluhan Gratis</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 3. SOP / 5 PRINSIP SERVIS KAMI                -->
+    <!-- ============================================== -->
+    <section class="py-14 bg-brand-surface/30 border-b border-brand-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-wider">Standar Operasional (SOP)</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Mengapa Servis di Hai,Bikers Berbeda?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border/70 relative">
+                    <span class="w-8 h-8 rounded-full bg-brand-orange text-white font-extrabold text-xs flex items-center justify-center mb-3">1</span>
+                    <h4 class="text-sm font-bold text-white mb-1">Cek & Diagnosis Awal</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Pengecekan fisik dan test ride gratis untuk mendeteksi sumber masalah utama.</p>
+                </div>
+
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border/70 relative">
+                    <span class="w-8 h-8 rounded-full bg-brand-orange text-white font-extrabold text-xs flex items-center justify-center mb-3">2</span>
+                    <h4 class="text-sm font-bold text-white mb-1">Estimasi Terbuka</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Mekanik menginformasikan estimasi biaya sebelum membongkar komponen.</p>
+                </div>
+
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border/70 relative">
+                    <span class="w-8 h-8 rounded-full bg-brand-orange text-white font-extrabold text-xs flex items-center justify-center mb-3">3</span>
+                    <h4 class="text-sm font-bold text-white mb-1">Pengerjaan Teliti</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Menggunakan alat standar presisi (kunci torsi, avometer, puller khusus).</p>
+                </div>
+
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border/70 relative">
+                    <span class="w-8 h-8 rounded-full bg-brand-orange text-white font-extrabold text-xs flex items-center justify-center mb-3">4</span>
+                    <h4 class="text-sm font-bold text-white mb-1">Part Lama Diserahkan</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Komponen bekas yang diganti akan selalu diserahkan kembali kepada Anda.</p>
+                </div>
+
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border/70 relative">
+                    <span class="w-8 h-8 rounded-full bg-brand-orange text-white font-extrabold text-xs flex items-center justify-center mb-3">5</span>
+                    <h4 class="text-sm font-bold text-white mb-1">Garansi Pengerjaan</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Garansi pengerjaan 7 hingga 30 hari. Jika kendala masih muncul, kami perbaiki free!</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 4. DAFTAR DETAIL 6 PAKET LAYANAN              -->
+    <!-- ============================================== -->
+    <main class="py-16 bg-brand-dark flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-wider">Pricelist Jasa Servis</span>
+                <h2 class="text-3xl font-extrabold text-white">Pilihan Paket & Biaya Pengerjaan</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">*Biaya di bawah adalah estimasi ongkos jasa pengerjaan (belum termasuk harga sparepart jika ada penggantian).</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Service 1: General Tune-Up -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-7 hover:border-brand-orange/60 transition-all shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-gauge-high"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">General Service & Tune Up</h3>
+                                    <span class="text-xs text-brand-orange font-semibold">Perawatan Rutin Motor</span>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">Populer</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                            Paket wajib setiap 2.000 - 3.000 KM agar konsumsi BBM tetap irit, tarikan enteng, dan kondisi part terawat.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-300 mb-6 bg-brand-surface/70 p-4 rounded-2xl border border-brand-border/60">
+                            <div class="font-bold text-white mb-2">Item Pekerjaan Meliputi:</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pembersihan Throttle Body / Karburator</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pengecekan celah & pembersihan Busi</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pembersihan & cek filter udara</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Setel rem depan, rem belakang, & rantai roda</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Cek tekanan angin ban & kelistrikan dasar</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Estimasi Ongkos Jasa:</span>
+                            <span class="text-xl font-extrabold text-white">Rp 50.000 - Rp 85.000</span>
+                            <span class="text-[10px] text-brand-orange block">Durasi ~45 Menit | Garansi 7 Hari</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-service-general" onclick="toggleService('general')" class="service-toggle-btn w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 border border-brand-border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-plus text-brand-orange"></i>
+                                <span>+ Paket</span>
+                            </button>
+                            <button onclick="quickBookSingle('general')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold shadow-md transition-all whitespace-nowrap">
+                                Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2: CVT Service (Matic) -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-7 hover:border-brand-orange/60 transition-all shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-arrows-spin"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">CVT Service (Spesialis Matic)</h3>
+                                    <span class="text-xs text-brand-orange font-semibold">Bebas Gredek & Tarikan Halus</span>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-brand-orange/15 text-brand-orange border border-brand-orange/30 font-bold">Best Seller</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                            Menghilangkan getaran / gredek pada tarikan awal motor matic (Beat, Vario, NMAX, Aerox, Scoopy, PCX).
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-300 mb-6 bg-brand-surface/70 p-4 rounded-2xl border border-brand-border/60">
+                            <div class="font-bold text-white mb-2">Item Pekerjaan Meliputi:</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Bongkar & cuci bersih seluruh ruang CVT</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Amplas mangkok ganda & kampas kopling</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pengecekan keausan Roller, Slider, & V-Belt</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pelumasan ulang Gemuk / Grease High-Temp</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pengecekan kebocoran seal kruk as & gearbox</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Estimasi Ongkos Jasa:</span>
+                            <span class="text-xl font-extrabold text-white">Rp 40.000 - Rp 60.000</span>
+                            <span class="text-[10px] text-brand-orange block">Durasi ~40 Menit | Garansi 14 Hari</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-service-cvt" onclick="toggleService('cvt')" class="service-toggle-btn w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 border border-brand-border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-plus text-brand-orange"></i>
+                                <span>+ Paket</span>
+                            </button>
+                            <button onclick="quickBookSingle('cvt')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold shadow-md transition-all whitespace-nowrap">
+                                Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3: Electrical System Service -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-7 hover:border-brand-orange/60 transition-all shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Electrical System Service</h3>
+                                    <span class="text-xs text-brand-orange font-semibold">Troubleshoot Kelistrikan Rumit</span>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 font-bold">Keahlian Khusus</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                            Penanganan kelistrikan mati total, sekring sering putus, aki gampang tekor, lampu redup, hingga kabel bodi terbakar.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-300 mb-6 bg-brand-surface/70 p-4 rounded-2xl border border-brand-border/60">
+                            <div class="font-bold text-white mb-2">Item Pekerjaan Meliputi:</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Uji arus pengisian (Spul magnet & Kiprok/Regulator)</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Deteksi kebocoran arus aki (parasitic drain)</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Perbaikan dinamo starter & bendik/relay</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Instalasi saklar, klakson keong, lampu biled/LED</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Penataan ulang & pembungkusan jalur kabel bodi</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Estimasi Ongkos Jasa:</span>
+                            <span class="text-xl font-extrabold text-white">Rp 50.000 - Rp 150.000</span>
+                            <span class="text-[10px] text-brand-orange block">Tergantung Kerusakan | Garansi 14 Hari</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-service-electrical" onclick="toggleService('electrical')" class="service-toggle-btn w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 border border-brand-border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-plus text-brand-orange"></i>
+                                <span>+ Paket</span>
+                            </button>
+                            <button onclick="quickBookSingle('electrical')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold shadow-md transition-all whitespace-nowrap">
+                                Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4: Engine Repair & Overhaul -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-7 hover:border-brand-orange/60 transition-all shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-gear"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Engine Repair (Turun Mesin)</h3>
+                                    <span class="text-xs text-brand-orange font-semibold">Restorasi Performa Mesin</span>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20 font-bold">Berat</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                            Untuk motor yang berasap putih (ngebul), suara mesin kasar/ngelitik parah, oli cepat habis, atau hilang kompresi.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-300 mb-6 bg-brand-surface/70 p-4 rounded-2xl border border-brand-border/60">
+                            <div class="font-bold text-white mb-2">Item Pekerjaan Meliputi:</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Korter blok silinder & pasang Piston/Ring baru</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Skir klep & ganti seal klep anti bocor</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Ganti rantai keteng & stelan tensioner</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pembersihan kerak karbon di kubah silinder head</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Ganti paking / gasket set anti rembes oli</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Estimasi Ongkos Jasa:</span>
+                            <span class="text-xl font-extrabold text-white">Rp 500.000 - Rp 1.000.000</span>
+                            <span class="text-[10px] text-brand-orange block">Durasi 1-2 Hari | Garansi 30 Hari</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-service-engine" onclick="toggleService('engine')" class="service-toggle-btn w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 border border-brand-border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-plus text-brand-orange"></i>
+                                <span>+ Paket</span>
+                            </button>
+                            <button onclick="quickBookSingle('engine')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold shadow-md transition-all whitespace-nowrap">
+                                Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5: Brake System Service -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-7 hover:border-brand-orange/60 transition-all shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Brake System Service</h3>
+                                    <span class="text-xs text-brand-orange font-semibold">Keamanan Berkendara Utama</span>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-bold">Safety</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                            Menghilangkan rem bagel, ngelock, berdecit, atau tuas rem dalam yang sangat membahayakan keselamatan berkendara.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-300 mb-6 bg-brand-surface/70 p-4 rounded-2xl border border-brand-border/60">
+                            <div class="font-bold text-white mb-2">Item Pekerjaan Meliputi:</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Kuras & penggantian minyak rem baru (DOT 3/4)</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Bleeding angin palsu pada selang rem</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Pembersihan piston kaliper & pelumasan pin bracket</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Penggantian kampas rem cakram / tromol</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Estimasi Ongkos Jasa:</span>
+                            <span class="text-xl font-extrabold text-white">Rp 25.000 - Rp 50.000</span>
+                            <span class="text-[10px] text-brand-orange block">Durasi ~30 Menit | Garansi 7 Hari</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-service-brake" onclick="toggleService('brake')" class="service-toggle-btn w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 border border-brand-border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-plus text-brand-orange"></i>
+                                <span>+ Paket</span>
+                            </button>
+                            <button onclick="quickBookSingle('brake')" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold shadow-md transition-all whitespace-nowrap">
+                                Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6: Emergency Assistance / Towing -->
+                <div class="bg-brand-card border border-brand-border rounded-3xl p-7 hover:border-brand-orange/60 transition-all shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-truck-pickup"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Emergency Call & Jemput Motor</h3>
+                                    <span class="text-xs text-brand-orange font-semibold">Area Surakarta & Sekitarnya</span>
+                                </div>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">Fast Response</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-5">
+                            Motor mogok di jalan raya atau di rumah? Mekanik kami siap datang membawakan peralatan diagnosis atau menjemput motor ke bengkel.
+                        </p>
+                        <div class="space-y-2.5 text-xs text-slate-300 mb-6 bg-brand-surface/70 p-4 rounded-2xl border border-brand-border/60">
+                            <div class="font-bold text-white mb-2">Item Layanan:</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Jumper aki drop di lokasi</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Penanganan darurat vanbelt putus di jalan</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Jemput motor ke bengkel Hai,Bikers Semanggi</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Biaya Jasa Jemput:</span>
+                            <span class="text-xl font-extrabold text-white">Sesuai Jarak Lokasi</span>
+                            <span class="text-[10px] text-brand-orange block">Prioritas Respon WhatsApp</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btn-service-emergency" onclick="toggleService('emergency')" class="service-toggle-btn w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 border border-brand-border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-plus text-brand-orange"></i>
+                                <span>+ Paket</span>
+                            </button>
+                            <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Motor%20saya%20mogok%20di%20jalan.%20Bisa%20bantu%20jemput%20atau%20servis%20di%20tempat%3F" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-brands fa-whatsapp"></i> Panggil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- 5. FOOTER SECTION                             -->
+    <!-- ============================================== -->
+    <footer class="bg-brand-dark pt-16 pb-12 border-t border-brand-border text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center text-white">
+                            <i class="fa-solid fa-motorcycle text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white">Hai,<span class="text-brand-orange">Bikers</span></span>
+                    </a>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        GasService.id hadir untuk membantu pengendara merawat dan menjaga performa sepeda motor. Kami menyediakan informasi seputar servis, perbaikan mesin, kelistrikan, dan kebutuhan otomotif lainnya.
+                    </p>
+                    <p class="text-xs font-semibold text-slate-200">
+                        Your Motorcycle, Our Passion!
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-white font-bold text-base tracking-wide">Useful Links</h3>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="index.html" class="hover:text-brand-orange transition-colors">Home</a></li>
+                        <li><a href="about.html" class="hover:text-brand-orange transition-colors">About us</a></li>
+                        <li><a href="services.html" class="text-brand-orange font-semibold">Services (Layanan)</a></li>
+                        <li><a href="bikeparts.html" class="hover:text-brand-orange transition-colors">Bike Parts</a></li>
+                        <li><a href="projects.html" class="hover:text-brand-orange transition-colors">Projects</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-white font-bold text-base tracking-wide">Layanan Servis</h3>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="services.html" class="hover:text-brand-orange transition-colors">General Service & Tune Up</a></li>
+                        <li><a href="services.html" class="hover:text-brand-orange transition-colors">Servis CVT Matic Bebas Gredek</a></li>
+                        <li><a href="services.html" class="hover:text-brand-orange transition-colors">Troubleshoot Kelistrikan Motor</a></li>
+                        <li><a href="services.html" class="hover:text-brand-orange transition-colors">Overhaul / Turun Mesin</a></li>
+                        <li><a href="services.html" class="hover:text-brand-orange transition-colors">Perawatan Rem & Suspensi</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-white font-bold text-base tracking-wide">Contact Information</h3>
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <span class="block text-slate-500 text-[11px] mb-0.5">WhatsApp / Fast Response:</span>
+                            <a href="https://wa.me/6288233284263" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-semibold hover:bg-emerald-500 hover:text-white transition-all">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Chat WA: 0882-3328-4263</span>
+                            </a>
+                        </div>
+                        <div>
+                            <span class="block text-slate-500 text-[11px] mb-0.5">Email Support:</span>
+                            <a href="mailto:GasService@gmail.com" class="text-slate-300 hover:text-brand-orange transition-colors flex items-center gap-2">
+                                <i class="fa-regular fa-envelope text-brand-orange"></i>
+                                <span>GasService@gmail.com</span>
+                            </a>
+                        </div>
+                        <div>
+                            <span class="block text-slate-500 text-[11px] mb-0.5">Alamat Bengkel:</span>
+                            <a href="https://www.google.com/maps/place/Kost+Cempaka+Semanggi/@-7.5857237,110.8329062,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7a170002e67b35:0x3a876a4712af61d5!8m2!3d-7.585729!4d110.8354811!16s%2Fg%2F11y75wc1sw" target="_blank" class="text-slate-300 hover:text-brand-orange transition-colors flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot text-brand-orange mt-0.5 shrink-0"></i>
+                                <span>Semanggi, Surakarta, Jawa Tengah</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-brand-border/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 Hai,Bikers / GasService.id. All rights reserved.</p>
+                <p>Katalog Layanan & Pricelist Jasa Servis.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- 6. INTERACTIVE MULTI-SERVICE BOOKING MODAL     -->
+    <!-- ============================================== -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-brand-card border border-brand-border rounded-3xl max-w-xl w-full p-5 sm:p-7 space-y-5 shadow-2xl relative my-auto max-h-[92vh] flex flex-col justify-between">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-brand-surface text-slate-400 hover:text-white flex items-center justify-center border border-brand-border">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div>
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-wider">Form Keranjang Servis</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Jadwalkan Servis Motormu</h3>
+                <p class="text-slate-400 text-xs">Pilih satu atau beberapa paket servis sekaligus, sistem akan menghitung estimasi biaya & waktu otomatis.</p>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4 text-xs overflow-y-auto pr-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-300 font-medium mb-1">Nama Lengkap</label>
+                        <input type="text" id="custName" required placeholder="Contoh: Bima Perkasa" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-medium mb-1">Nomor WhatsApp</label>
+                        <input type="tel" id="custPhone" required placeholder="08xxxxxxxxxx" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">Merk & Tipe Motor</label>
+                    <input type="text" id="custBike" required placeholder="Contoh: Vario 160 / NMAX 155 / Beat FI" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                </div>
+
+                <!-- Multi-Service Selection Section -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-slate-300 font-medium">
+                            Pilihan Paket Servis <span class="text-brand-orange text-[10px] font-normal">(Bisa pilih lebih dari satu)</span>
+                        </label>
+                        <span id="modalSelectedCountBadge" class="text-[11px] font-bold text-brand-orange bg-brand-orange/15 px-2.5 py-0.5 rounded-full border border-brand-orange/30">0 Dipilih</span>
+                    </div>
+
+                    <!-- Checklist Grid -->
+                    <div id="serviceCheckboxGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+
+                    <!-- Live Total Summary Box -->
+                    <div class="mt-3 p-3.5 rounded-2xl bg-brand-surface border border-brand-border/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase text-slate-400 font-semibold tracking-wider block">Estimasi Total Biaya Jasa:</span>
+                            <span id="modalSummaryPrice" class="text-sm sm:text-base font-extrabold text-white">Rp 0</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase text-slate-400 font-semibold tracking-wider block">Estimasi Durasi:</span>
+                            <span id="modalSummaryDuration" class="text-xs font-bold text-brand-orange">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tanggal & Jam Servis dengan Status Ketersediaan Mekanik (Anti-Tabrakan) -->
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-slate-300 font-medium">
+                                Rencana Tanggal Servis <span class="text-brand-orange">*</span>
+                            </label>
+                            <span id="dateHint" class="text-[11px] text-slate-400">Pilih tanggal untuk cek slot</span>
+                        </div>
+                        <input type="date" id="custDate" required onchange="renderTimeSlots()" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brand-orange">
+                    </div>
+
+                    <!-- Pilihan Jam Servis / Slot Mekanik -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-slate-300 font-medium">
+                                Jam Available Mekanik <span class="text-brand-orange">*</span>
+                            </label>
+                            <div class="flex items-center gap-2.5 text-[10px]">
+                                <span class="flex items-center gap-1 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Tersedia</span>
+                                <span class="flex items-center gap-1 text-red-400"><span class="w-2 h-2 rounded-full bg-red-400"></span> Penuh</span>
+                            </div>
+                        </div>
+
+                        <!-- Time slot pills grid -->
+                        <div id="timeSlotContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                        <input type="hidden" id="custTimeSlot" required>
+                        <p id="slotErrorText" class="text-[11px] text-red-400 mt-1.5 hidden"><i class="fa-solid fa-circle-exclamation mr-1"></i> Silakan pilih salah satu jam yang masih tersedia.</p>
+
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1.5">
+                            <span><i class="fa-solid fa-shield-halved text-brand-orange text-[10px] mr-1"></i>Slot otomatis terkunci agar jadwal tidak bentrok</span>
+                            <button type="button" onclick="resetBookedSlots()" class="text-slate-500 hover:text-brand-orange underline text-[10px]">Reset Slot (Owner)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">Keluhan / Catatan Tambahan (Opsional)</label>
+                    <textarea id="custNote" rows="2" placeholder="Contoh: Tarikan awal gredek, lampu redup, dan minta tolong cek kampas rem" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange"></textarea>
+                </div>
+
+                <button type="submit" id="submitBookingBtn" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white font-bold text-sm shadow-lg shadow-brand-orange/30 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Kirim Booking Paket Servis via WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 7. FLOATING SERVICE CART BAR                  -->
+    <!-- ============================================== -->
+    <div id="floatingServiceBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-brand-card/95 backdrop-blur-md border border-brand-orange/80 text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-4 transition-all duration-300 hidden">
+        <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="floatingCartSummary" class="font-bold text-white">0 Servis Dipilih</span>
+            <span class="text-slate-400 hidden sm:inline">| Est. Biaya: <span id="floatingCartPrice" class="text-brand-orange font-extrabold">Rp 0</span></span>
+        </div>
+        <button onclick="openBookingModal()" class="px-4 py-1.5 rounded-full bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold shadow-lg shadow-brand-orange/30 flex items-center gap-1.5 transition-all">
+            <span>Lihat Paket & Booking</span>
+            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 8. FLOATING CHAT WIDGET                       -->
+    <!-- ============================================== -->
+    <a href="https://wa.me/6288233284263" target="_blank" class="fixed bottom-6 right-6 z-30 bg-emerald-500 hover:bg-emerald-600 text-white w-12 h-12 sm:w-auto sm:px-5 sm:py-3 rounded-full shadow-2xl flex items-center justify-center gap-2.5 font-bold text-sm hover:scale-105 transition-all" title="Need Help? Chat with us">
+        <i class="fa-brands fa-whatsapp text-xl"></i>
+        <span class="hidden sm:inline">Need Help? Chat with us</span>
+    </a>
+
+    <!-- ============================================== -->
+    <!-- 9. JAVASCRIPT LOGIC (MULTI-SERVICE CART)       -->
+    <!-- ============================================== -->
+    <script>
+        // Toggle Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+        });
+
+        // ----------------------------------------------
+        // Service Catalog Data
+        // ----------------------------------------------
+        const SERVICES_DATA = {
+            'general': {
+                id: 'general',
+                name: 'General Service & Tune Up',
+                minPrice: 50000,
+                maxPrice: 85000,
+                priceLabel: 'Rp 50.000 - Rp 85.000',
+                duration: 45,
+                durationLabel: '~45 Menit',
+                icon: 'fa-gauge-high'
+            },
+            'cvt': {
+                id: 'cvt',
+                name: 'CVT Service (Bebas Gredek)',
+                minPrice: 40000,
+                maxPrice: 60000,
+                priceLabel: 'Rp 40.000 - Rp 60.000',
+                duration: 40,
+                durationLabel: '~40 Menit',
+                icon: 'fa-arrows-spin'
+            },
+            'electrical': {
+                id: 'electrical',
+                name: 'Electrical System Service',
+                minPrice: 50000,
+                maxPrice: 150000,
+                priceLabel: 'Rp 50.000 - Rp 150.000',
+                duration: 90,
+                durationLabel: '~90 Menit',
+                icon: 'fa-bolt'
+            },
+            'engine': {
+                id: 'engine',
+                name: 'Engine Repair (Turun Mesin)',
+                minPrice: 500000,
+                maxPrice: 1000000,
+                priceLabel: 'Rp 500.000 - Rp 1.000.000',
+                duration: 1440,
+                durationLabel: '1 - 2 Hari',
+                icon: 'fa-gear'
+            },
+            'brake': {
+                id: 'brake',
+                name: 'Brake System Service',
+                minPrice: 25000,
+                maxPrice: 50000,
+                priceLabel: 'Rp 25.000 - Rp 50.000',
+                duration: 30,
+                durationLabel: '~30 Menit',
+                icon: 'fa-shield-halved'
+            },
+            'emergency': {
+                id: 'emergency',
+                name: 'Emergency Call / Jemput Motor',
+                minPrice: 35000,
+                maxPrice: 75000,
+                priceLabel: 'Sesuai Jarak',
+                duration: 30,
+                durationLabel: 'Respon Cepat',
+                icon: 'fa-truck-pickup'
+            }
+        };
+
+        // State: Array of selected service IDs
+        let selectedServices = [];
+
+        // Toggle service in cart
+        function toggleService(serviceId) {
+            const index = selectedServices.indexOf(serviceId);
+            if (index > -1) {
+                selectedServices.splice(index, 1);
+                showToast(`"${SERVICES_DATA[serviceId].name}" dihapus dari paket servis.`);
+            } else {
+                selectedServices.push(serviceId);
+                showToast(`✓ "${SERVICES_DATA[serviceId].name}" ditambahkan ke paket!`);
+            }
+            updateServiceCartUI();
+        }
+
+        // Quick book single service directly
+        function quickBookSingle(serviceId) {
+            if (!selectedServices.includes(serviceId)) {
+                selectedServices.push(serviceId);
+            }
+            updateServiceCartUI();
+            openBookingModal();
+        }
+
+        // Update all UI elements: Card buttons, Navbar badges, Floating Bar, and Modal
+        function updateServiceCartUI() {
+            const count = selectedServices.length;
+
+            // 1. Update Navbar Badges
+            const navBadge = document.getElementById('navServiceBadge');
+            const navBadgeMob = document.getElementById('navServiceBadgeMobile');
+            if (navBadge) navBadge.textContent = count;
+            if (navBadgeMob) navBadgeMob.textContent = count;
+
+            // 2. Update Card Buttons state
+            Object.keys(SERVICES_DATA).forEach(key => {
+                const btn = document.getElementById(`btn-service-${key}`);
+                if (btn) {
+                    if (selectedServices.includes(key)) {
+                        btn.classList.remove('bg-brand-surface', 'text-slate-200', 'border-brand-border');
+                        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+                        btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i><span>Terpilih</span>`;
+                    } else {
+                        btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-500');
+                        btn.classList.add('bg-brand-surface', 'text-slate-200', 'border-brand-border');
+                        btn.innerHTML = `<i class="fa-solid fa-plus text-brand-orange mr-1"></i><span>+ Paket</span>`;
+                    }
+                }
+            });
+
+            // 3. Calculate Totals
+            let minTotal = 0;
+            let maxTotal = 0;
+            let totalMins = 0;
+            let isMultiDay = false;
+
+            selectedServices.forEach(key => {
+                const s = SERVICES_DATA[key];
+                minTotal += s.minPrice;
+                maxTotal += s.maxPrice;
+                if (s.duration >= 1440) {
+                    isMultiDay = true;
+                } else {
+                    totalMins += s.duration;
+                }
+            });
+
+            // Format price string
+            let priceString = 'Rp 0';
+            if (count > 0) {
+                priceString = `Rp ${minTotal.toLocaleString('id-ID')} - Rp ${maxTotal.toLocaleString('id-ID')}`;
+            }
+
+            // Format duration string
+            let durationString = '-';
+            if (count > 0) {
+                if (isMultiDay) {
+                    durationString = totalMins > 0 ? `1-2 Hari + ~${totalMins} Menit` : '1 - 2 Hari';
+                } else {
+                    const hours = Math.floor(totalMins / 60);
+                    const mins = totalMins % 60;
+                    if (hours > 0) {
+                        durationString = `~${hours} Jam ${mins > 0 ? mins + ' Menit' : ''}`;
+                    } else {
+                        durationString = `~${mins} Menit`;
+                    }
+                }
+            }
+
+            // 4. Update Floating Bar
+            const floatBar = document.getElementById('floatingServiceBar');
+            if (floatBar) {
+                if (count > 0) {
+                    floatBar.classList.remove('hidden');
+                    document.getElementById('floatingCartSummary').textContent = `${count} Servis Dipilih`;
+                    document.getElementById('floatingCartPrice').textContent = priceString;
+                } else {
+                    floatBar.classList.add('hidden');
+                }
+            }
+
+            // 5. Update Modal Checklist & Summaries
+            renderModalChecklist();
+            const modalBadge = document.getElementById('modalSelectedCountBadge');
+            const modalPrice = document.getElementById('modalSummaryPrice');
+            const modalDuration = document.getElementById('modalSummaryDuration');
+            if (modalBadge) modalBadge.textContent = `${count} Dipilih`;
+            if (modalPrice) modalPrice.textContent = count > 0 ? priceString : 'Pilih minimal 1 paket servis di atas';
+            if (modalDuration) modalDuration.textContent = durationString;
+        }
+
+        // Render dynamic checkboxes in the modal
+        function renderModalChecklist() {
+            const container = document.getElementById('serviceCheckboxGrid');
+            if (!container) return;
+
+            container.innerHTML = Object.keys(SERVICES_DATA).map(key => {
+                const s = SERVICES_DATA[key];
+                const isChecked = selectedServices.includes(key);
+                return `
+                    <label class="flex items-start gap-3 p-2.5 rounded-xl border transition-all cursor-pointer ${isChecked ? 'bg-brand-surface/90 border-brand-orange text-white shadow-sm' : 'bg-brand-surface/40 border-brand-border/70 text-slate-300 hover:border-slate-500'}">
+                        <input type="checkbox" value="${key}" ${isChecked ? 'checked' : ''} onchange="toggleService('${key}')" class="mt-0.5 rounded text-brand-orange focus:ring-0 bg-brand-card border-brand-border cursor-pointer">
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xs ${isChecked ? 'text-brand-orange' : 'text-white'}">${s.name}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 mt-0.5">
+                                <span>${s.priceLabel}</span>
+                                <span class="text-[10px] text-slate-500">${s.durationLabel}</span>
+                            </div>
+                        </div>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        // ----------------------------------------------
+        // Time Slots Availability & Anti-Collision System
+        // ----------------------------------------------
+        const TIME_SLOTS = [
+            { id: '08:30', time: '08:30 - 09:30', period: 'Pagi' },
+            { id: '09:30', time: '09:30 - 10:30', period: 'Pagi' },
+            { id: '10:30', time: '10:30 - 11:30', period: 'Pagi' },
+            { id: '13:00', time: '13:00 - 14:00', period: 'Siang' },
+            { id: '14:00', time: '14:00 - 15:00', period: 'Siang' },
+            { id: '15:00', time: '15:00 - 16:00', period: 'Sore' },
+            { id: '16:00', time: '16:00 - 17:00', period: 'Sore' },
+            { id: '17:00', time: '17:00 - 18:00', period: 'Sore' }
+        ];
+
+        let selectedTimeSlot = '';
+
+        // Get booked slots map from localStorage: { "YYYY-MM-DD": ["08:30 - 09:30", ...] }
+        function getBookedSlotsMap() {
+            try {
+                const stored = localStorage.getItem('haibikers_booked_slots');
+                if (stored) {
+                    return JSON.parse(stored);
+                }
+            } catch (e) {}
+
+            // Initial demo seed: Tomorrow has 09:30 slot booked so user can test collision immediately!
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowStr = tomorrow.toISOString().split('T')[0];
+            const initial = {};
+            initial[tomorrowStr] = ['09:30 - 10:30'];
+            localStorage.setItem('haibikers_booked_slots', JSON.stringify(initial));
+            return initial;
+        }
+
+        function saveBookedSlot(dateStr, timeSlotStr) {
+            const map = getBookedSlotsMap();
+            if (!map[dateStr]) {
+                map[dateStr] = [];
+            }
+            if (!map[dateStr].includes(timeSlotStr)) {
+                map[dateStr].push(timeSlotStr);
+            }
+            localStorage.setItem('haibikers_booked_slots', JSON.stringify(map));
+        }
+
+        function resetBookedSlots() {
+            if (confirm('Apakah Anda ingin mereset seluruh jadwal slot servis yang sudah terisi menjadi tersedia kembali?')) {
+                localStorage.removeItem('haibikers_booked_slots');
+                selectedTimeSlot = '';
+                document.getElementById('custTimeSlot').value = '';
+                renderTimeSlots();
+                showToast('Semua slot jam servis berhasil direset menjadi tersedia!');
+            }
+        }
+
+        function renderTimeSlots() {
+            const dateInput = document.getElementById('custDate');
+            const dateVal = dateInput.value;
+            const container = document.getElementById('timeSlotContainer');
+            const hint = document.getElementById('dateHint');
+            const errorText = document.getElementById('slotErrorText');
+            if (errorText) errorText.classList.add('hidden');
+
+            if (!dateVal) {
+                if (container) container.innerHTML = '<div class="col-span-full text-center text-xs text-slate-500 py-3 italic">Pilih tanggal di atas untuk melihat ketersediaan jam mekanik.</div>';
+                return;
+            }
+
+            const bookedMap = getBookedSlotsMap();
+            const bookedForDate = bookedMap[dateVal] || [];
+
+            // Format date for readable label
+            const dateObj = new Date(dateVal + 'T00:00:00');
+            const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
+            const dateFormatted = dateObj.toLocaleDateString('id-ID', options);
+            if (hint) hint.innerHTML = `<span class="text-brand-orange font-medium">${dateFormatted}</span>`;
+
+            // If currently selected slot is now booked on this date, reset it
+            if (selectedTimeSlot && bookedForDate.includes(selectedTimeSlot)) {
+                selectedTimeSlot = '';
+                document.getElementById('custTimeSlot').value = '';
+            }
+
+            let html = '';
+            TIME_SLOTS.forEach(slot => {
+                const isBooked = bookedForDate.includes(slot.time);
+                const isSelected = selectedTimeSlot === slot.time;
+
+                if (isBooked) {
+                    html += `
+                        <div class="p-2.5 rounded-xl border border-red-500/40 bg-brand-surface/40 opacity-60 text-slate-500 cursor-not-allowed text-center select-none shadow-inner" title="Slot jam ini sudah dipesan pelanggan lain">
+                            <span class="block font-bold text-xs line-through text-slate-400">${slot.time}</span>
+                            <span class="inline-flex items-center gap-1 text-[10px] text-red-400 font-semibold mt-0.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> Penuh
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <button type="button" onclick="selectTimeSlot('${slot.time}')" class="slot-btn p-2.5 rounded-xl border transition-all text-center ${isSelected ? 'border-brand-orange bg-brand-orange/20 text-white font-bold ring-2 ring-brand-orange/50 shadow-md' : 'border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200'}">
+                            <span class="block font-bold text-xs ${isSelected ? 'text-brand-orange' : 'text-white'}">${slot.time}</span>
+                            <span class="inline-flex items-center gap-1 text-[10px] ${isSelected ? 'text-brand-orange font-bold' : 'text-emerald-400'} mt-0.5">
+                                <span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-brand-orange animate-pulse' : 'bg-emerald-400'}"></span>
+                                ${isSelected ? 'Dipilih' : 'Tersedia'}
+                            </span>
+                        </button>
+                    `;
+                }
+            });
+
+            if (container) container.innerHTML = html;
+        }
+
+        function selectTimeSlot(slotTime) {
+            selectedTimeSlot = slotTime;
+            document.getElementById('custTimeSlot').value = slotTime;
+            const errorText = document.getElementById('slotErrorText');
+            if (errorText) errorText.classList.add('hidden');
+            renderTimeSlots();
+        }
+
+        // Modal Open / Close
+        const bookingModal = document.getElementById('bookingModal');
+
+        function openBookingModal() {
+            if (selectedServices.length === 0) {
+                selectedServices.push('general');
+            }
+            updateServiceCartUI();
+
+            // Set minimum date to today
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            const dateInput = document.getElementById('custDate');
+            if (dateInput) {
+                dateInput.min = todayStr;
+                if (!dateInput.value) {
+                    // Default to tomorrow or today
+                    const defaultDate = new Date();
+                    defaultDate.setDate(defaultDate.getDate() + 1);
+                    dateInput.value = defaultDate.toISOString().split('T')[0];
+                }
+            }
+
+            renderTimeSlots();
+            bookingModal.classList.remove('hidden');
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target === bookingModal) {
+                closeBookingModal();
+            }
+        });
+
+        // WhatsApp Submission Handler
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            if (selectedServices.length === 0) {
+                alert('Silakan pilih minimal 1 paket servis terlebih dahulu!');
+                return;
+            }
+
+            if (!selectedTimeSlot) {
+                const errorText = document.getElementById('slotErrorText');
+                if (errorText) errorText.classList.remove('hidden');
+                alert('Silakan pilih jam mekanik yang tersedia (yang bertanda hijau)!');
+                return;
+            }
+
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const bike = document.getElementById('custBike').value;
+            const date = document.getElementById('custDate').value;
+            const note = document.getElementById('custNote').value || '-';
+
+            // Anti-collision check before submit
+            const bookedMap = getBookedSlotsMap();
+            if (bookedMap[date] && bookedMap[date].includes(selectedTimeSlot)) {
+                alert(`Maaf, jam ${selectedTimeSlot} pada tanggal tersebut baru saja dipesan oleh pelanggan lain! Silakan pilih jam lain yang masih tersedia.`);
+                renderTimeSlots();
+                return;
+            }
+
+            // Lock this slot in localStorage to prevent future collisions
+            saveBookedSlot(date, selectedTimeSlot);
+
+            // Build detailed services list
+            let servicesListText = '';
+            let minTotal = 0;
+            let maxTotal = 0;
+            let totalMins = 0;
+            let isMultiDay = false;
+
+            selectedServices.forEach((key, index) => {
+                const s = SERVICES_DATA[key];
+                servicesListText += `%0A  ${index + 1}. *${encodeURIComponent(s.name)}* (${s.priceLabel})`;
+                minTotal += s.minPrice;
+                maxTotal += s.maxPrice;
+                if (s.duration >= 1440) isMultiDay = true;
+                else totalMins += s.duration;
+            });
+
+            const priceString = `Rp ${minTotal.toLocaleString('id-ID')} - Rp ${maxTotal.toLocaleString('id-ID')}`;
+
+            let durationString = '';
+            if (isMultiDay) {
+                durationString = totalMins > 0 ? `1-2 Hari + ~${totalMins} Menit` : '1 - 2 Hari';
+            } else {
+                const hours = Math.floor(totalMins / 60);
+                const mins = totalMins % 60;
+                durationString = hours > 0 ? `~${hours} Jam ${mins > 0 ? mins + ' Menit' : ''}` : `~${mins} Menit`;
+            }
+
+            const message = `Halo Hai,Bikers / GasService.id! 🛵%0A%0ASaya ingin booking paket servis motor dengan jadwal terkonfirmasi:%0A- *Nama Pemesan*: ${encodeURIComponent(name)}%0A- *No. WhatsApp*: ${encodeURIComponent(phone)}%0A- *Tipe Motor*: ${encodeURIComponent(bike)}%0A- *Tanggal Servis*: ${encodeURIComponent(date)}%0A- *Jam Servis*: ${encodeURIComponent(selectedTimeSlot)} WIB (Slot Terpilih - Bebas Tabrakan)%0A%0A📦 *Paket Servis yang Dipilih (${selectedServices.length} Layanan)*:${servicesListText}%0A%0A💰 *Estimasi Total Biaya Jasa*: ${encodeURIComponent(priceString)}%0A⏱️ *Estimasi Waktu Pengerjaan*: ${encodeURIComponent(durationString)}%0A📝 *Keluhan / Catatan Tambahan*: ${encodeURIComponent(note)}%0A%0AMohon konfirmasi jadwal dan slot antreannya. Terima kasih!`;
+
+            window.open(`https://wa.me/6288233284263?text=${message}`, '_blank');
+            closeBookingModal();
+        }
+
+        // Toast Notification Helper
+        function showToast(text) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-24 right-5 z-50 bg-brand-card border border-brand-orange text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-semibold animate-bounce';
+            toast.innerHTML = `<i class="fa-solid fa-toolbox text-brand-orange text-sm"></i><span>${text}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 2500);
+        }
+
+        // Initialize UI on load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateServiceCartUI();
+        });
+    </script>
+</body>
+</html>
+
