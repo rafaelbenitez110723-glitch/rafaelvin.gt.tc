@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#222D44"/>
+      <stop offset="55%" stop-color="#131926"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </radialGradient>
+    <radialGradient id="orangeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5A1F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF5A1F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tubeBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="35%" stop-color="#334155"/>
+      <stop offset="70%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="orangeBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="40%" stop-color="#FF5A1F"/>
+      <stop offset="75%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A3412"/>
+      <stop offset="45%" stop-color="#FF5A1F"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="600" height="600" fill="url(#bgGrad)"/>
+  <ellipse cx="300" cy="510" rx="145" ry="26" fill="#06090F" opacity="0.85"/>
+  <circle cx="300" cy="290" r="200" fill="url(#orangeGlow)"/>
+
+  <!-- 120ml Scooter Gear Oil Squeeze Tube Bottle -->
+  <g filter="url(#dropShadow)" transform="translate(300, 300)">
+    <!-- Long Tapered Nozzle Tip -->
+    <polygon points="-14,-185 14,-185 6,-240 -6,-240" fill="url(#capGrad)" stroke="#FF7A45" stroke-width="1"/>
+    <!-- Tip Cap Seal -->
+    <rect x="-7" y="-246" width="14" height="8" rx="3" fill="#FDBA74"/>
+
+    <!-- Ribbed Screw Collar -->
+    <rect x="-26" y="-188" width="52" height="24" rx="4" fill="url(#capGrad)" stroke="#EA580C" stroke-width="1"/>
+    <line x1="-18" y1="-186" x2="-18" y2="-166" stroke="#7C2D12" stroke-width="3"/>
+    <line x1="-9" y1="-186" x2="-9" y2="-166" stroke="#7C2D12" stroke-width="3"/>
+    <line x1="0" y1="-186" x2="0" y2="-166" stroke="#7C2D12" stroke-width="3"/>
+    <line x1="9" y1="-186" x2="9" y2="-166" stroke="#7C2D12" stroke-width="3"/>
+    <line x1="18" y1="-186" x2="18" y2="-166" stroke="#7C2D12" stroke-width="3"/>
+
+    <!-- Bottle Shoulder Taper -->
+    <path d="M -26,-164 C -28,-148 -76,-132 -78,-102 L 78,-102 C 76,-132 28,-148 26,-164 Z" fill="url(#tubeBody)" stroke="#475569" stroke-width="1.2"/>
+
+    <!-- Main Bottle Body -->
+    <path d="M -78,-102 L 78,-102 L 72,175 C 72,190 60,198 0,198 C -60,198 -72,190 -72,175 Z" fill="url(#tubeBody)" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Subtle Vertical Specular Highlight -->
+    <path d="M -42,-98 L -24,-98 L -22,188 L -38,186 Z" fill="#FFFFFF" opacity="0.06"/>
+
+    <!-- Product Label Wrap -->
+    <path d="M -74,-75 L 74,-75 L 70,152 C 70,158 -70,158 -70,152 Z" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+
+    <!-- Top Orange Label Header -->
+    <rect x="-74" y="-75" width="148" height="54" fill="url(#orangeBand)"/>
+    <text x="0" y="-42" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" letter-spacing="1">GEAR OIL</text>
+    <text x="0" y="-26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#FFEDD5" letter-spacing="1.5">SCOOTER TRANSMISSION</text>
+
+    <!-- Gear Graphic Emblem -->
+    <g transform="translate(0, 22)" opacity="0.9">
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#FF5A1F" stroke-width="4" stroke-dasharray="7 5"/>
+      <circle cx="0" cy="0" r="15" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="0" cy="0" r="6" fill="#FF5A1F"/>
+    </g>
+
+    <!-- Viscosity Text -->
+    <text x="0" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="26" fill="#F8FAFC" letter-spacing="0.5">80W-90</text>
+    <text x="0" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#94A3B8" letter-spacing="1">API GL-5 • SYNTHETIC</text>
+
+    <!-- Bottom Volume Pill -->
+    <rect x="-44" y="116" width="88" height="24" rx="12" fill="#1E293B" stroke="#FF5A1F" stroke-width="1.2"/>
+    <text x="0" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#FF7A45">120 ml</text>
+  </g>
+</svg>
