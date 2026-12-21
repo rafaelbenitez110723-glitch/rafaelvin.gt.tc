@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Manual Book GasService.id – Panduan Penggunaan Website</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --dark: #0B0F17;
+    --dark-2: #131926;
+    --dark-3: #1A2234;
+    --orange: #FF5A1F;
+    --orange-soft: #FFF1EB;
+    --orange-border: #FFD0BF;
+    --cream: #F6F5F1;
+    --cream-2: #ECEAE3;
+    --ink: #111827;
+    --muted: #5B6472;
+    --border: #E2DFD7;
+    --green: #16A34A;
+    --green-soft: #ECFDF3;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: #D8D6D0;
+    color: var(--ink);
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #FFFFFF;
+    margin: 0 auto 12px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    margin-bottom: 0;
+  }
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+  }
+
+  /* Running Header & Footer */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11mm 15mm 4mm;
+    font-size: 8pt;
+  }
+  .page-header .brand {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--dark);
+    font-size: 9pt;
+  }
+  .page-header .brand span { color: var(--orange); }
+  .page-header .meta {
+    color: #8A857C;
+    font-weight: 500;
+  }
+  .page-body {
+    flex: 1;
+    padding: 1.5mm 15mm 16mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-footer {
+    position: absolute;
+    left: 15mm;
+    right: 15mm;
+    bottom: 7mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 3mm;
+    border-top: 1px solid var(--border);
+    font-size: 7.5pt;
+    color: #7D7870;
+  }
+
+  /* Typography */
+  .eyebrow {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 2mm;
+  }
+  .chapter-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 21pt;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.15;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid var(--dark);
+    margin-bottom: 4.5mm;
+  }
+  .section-h {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 4mm 0 2mm;
+  }
+  .section-h.orange-bar {
+    padding-left: 2.5mm;
+    border-left: 3px solid var(--orange);
+  }
+  p.lead {
+    font-size: 8.8pt;
+    color: #374151;
+    line-height: 1.5;
+    margin-bottom: 3.5mm;
+  }
+  p.small {
+    font-size: 8pt;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .caption {
+    font-size: 7.4pt;
+    color: #5E5B55;
+    margin-top: 1.5mm;
+    line-height: 1.35;
+  }
+  .caption strong { color: var(--dark); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.8pt;
+    margin-bottom: 3.5mm;
+  }
+  thead th {
+    background: var(--dark);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 2.2mm 2.8mm;
+    font-weight: 600;
+    font-size: 7.5pt;
+  }
+  tbody td {
+    padding: 1.6mm 2.5mm;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: #272E3B;
+    line-height: 1.33;
+  }
+  tbody tr:nth-child(even) td {
+    background: #FAF9F6;
+  }
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 7.2pt;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 0.3mm 1.2mm;
+    border-radius: 2px;
+    color: #0F172A;
+  }
+
+  /* Boxes & Cards */
+  .callout {
+    background: var(--cream);
+    border-left: 3px solid var(--orange);
+    padding: 3mm 4mm;
+    font-size: 7.8pt;
+    color: #333A46;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.42;
+    margin-top: 2mm;
+  }
+  .callout strong { color: var(--dark); }
+  .dark-banner {
+    background: var(--dark);
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    font-size: 8.8pt;
+    line-height: 1.48;
+    margin-bottom: 4mm;
+  }
+  .dark-banner strong { color: var(--orange); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.8mm; }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2.7mm 3.2mm;
+  }
+  .card.dark {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: #FFFFFF;
+  }
+  .card h4 {
+    font-size: 8.4pt;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.2mm;
+  }
+  .card.dark h4 { color: var(--orange); }
+  .card p {
+    font-size: 7.5pt;
+    color: #464E5B;
+    line-height: 1.38;
+  }
+  .card.dark p { color: #CBD5E1; }
+
+  /* Bullet Lists */
+  ul.clean {
+    padding-left: 4mm;
+    font-size: 7.8pt;
+    color: #333A46;
+    line-height: 1.45;
+  }
+  ul.clean li { margin-bottom: 1.2mm; }
+  ul.clean strong { color: var(--dark); }
+
+  /* Placeholder Tag */
+  .todo-tag {
+    display: inline-block;
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: #9A3412;
+    background: #FFF7ED;
+    border: 1px dashed #EA580C;
+    padding: 0.6mm 2mm;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+  }
+
+  /* Cover Page */
+  .cover {
+    background: var(--cream);
+  }
+  .cover-top {
+    height: 152mm;
+    background:
+      radial-gradient(circle at 82% 20%, rgba(255, 90, 31, 0.20) 0%, rgba(11, 15, 23, 0) 48%),
+      radial-gradient(circle at 14% 85%, rgba(255, 90, 31, 0.12) 0%, rgba(11, 15, 23, 0) 45%),
+      var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15mm;
+    position: relative;
+  }
+  .cover-eyebrow {
+    color: var(--orange);
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 9mm;
+  }
+  .cover-badge {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 10mm 16mm;
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+  }
+  .cover-badge img {
+    width: 24mm;
+    height: 24mm;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 2px solid var(--orange);
+  }
+  .cover-brand-text {
+    font-size: 27pt;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+    line-height: 1.05;
+  }
+  .cover-brand-text span { color: var(--orange); }
+  .cover-brand-sub {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #64748B;
+    margin-top: 1.5mm;
+  }
+  .cover-bottom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12mm 20mm 16mm;
+  }
+  .cover-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2.5mm;
+  }
+  .cover-subtitle {
+    font-size: 11pt;
+    color: #3F4754;
+    font-weight: 500;
+    margin-bottom: 6mm;
+  }
+  .cover-rule {
+    width: 28mm;
+    height: 2.5px;
+    background: var(--orange);
+    margin-bottom: 5mm;
+  }
+  .cover-tagline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 11.5pt;
+    color: #475569;
+    margin-bottom: 12mm;
+  }
+  .cover-pills {
+    display: flex;
+    gap: 3mm;
+    margin-bottom: 12mm;
+  }
+  .cover-pill {
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #C2410C;
+    background: var(--orange-soft);
+    border: 1px solid var(--orange-border);
+    padding: 1.8mm 4mm;
+    border-radius: 999px;
+  }
+  .cover-author {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .cover-author-meta {
+    font-size: 8.2pt;
+    color: #64748B;
+    margin-top: 1.2mm;
+    line-height: 1.5;
+  }
+
+  /* TOC */
+  .toc-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1.7mm 0;
+    border-bottom: 1px dashed #DFDCD4;
+    font-size: 8.4pt;
+  }
+  .toc-row .ch {
+    font-weight: 700;
+    color: var(--orange);
+    width: 14mm;
+    display: inline-block;
+    font-size: 7.6pt;
+  }
+  .toc-row .name { color: var(--dark); font-weight: 600; }
+  .toc-row .pg { font-weight: 700; color: var(--dark); }
+  .fig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 7mm;
+  }
+  .fig-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.4mm 0;
+    border-bottom: 1px solid #EFECE6;
+    font-size: 7.6pt;
+  }
+  .fig-row .fid { color: var(--orange); font-weight: 700; margin-right: 2mm; }
+  .fig-row .fpg { color: var(--dark); font-weight: 700; }
+
+  /* Flow pills */
+  .flow-label {
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #64748B;
+    text-transform: uppercase;
+    margin: 2.2mm 0 1.4mm;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 1.8mm;
+  }
+  .flow-step {
+    flex: 1;
+    background: var(--dark);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 2.2mm 1.5mm;
+    border-radius: 5px;
+    font-size: 7pt;
+    font-weight: 600;
+  }
+  .flow-step.orange { background: var(--orange); }
+  .flow-step.cream {
+    background: var(--cream-2);
+    color: var(--dark);
+    border: 1px solid var(--border);
+  }
+  .flow-arrow { color: var(--orange); font-weight: 900; font-size: 9pt; }
+
+  /* Mockup Frames */
+  .mockup-box {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .mock-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0B0F17;
+    padding: 2.6mm 4mm;
+    border-bottom: 1px solid #28334D;
+  }
+  .mock-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 9pt;
+  }
+  .mock-nav-brand img {
+    width: 6.5mm;
+    height: 6.5mm;
+    border-radius: 3px;
+    object-fit: cover;
+    border: 1px solid var(--orange);
+  }
+  .mock-nav-brand span { color: var(--orange); }
+  .mock-nav-links {
+    display: flex;
+    gap: 3mm;
+    font-size: 6.6pt;
+    color: #CBD5E1;
+  }
+  .mock-nav-links .active { color: var(--orange); font-weight: 700; }
+  .mock-badge {
+    background: var(--orange);
+    color: #FFFFFF;
+    font-size: 5.5pt;
+    font-weight: 700;
+    padding: 0.3mm 1.1mm;
+    border-radius: 2px;
+    margin-left: 0.6mm;
+  }
+  .mock-nav-cta {
+    background: var(--orange);
+    color: #FFFFFF;
+    font-size: 6.3pt;
+    font-weight: 700;
+    padding: 1.3mm 2.8mm;
+    border-radius: 999px;
+  }
+
+  /* Project Grid */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+  }
+  .proj-card {
+    background: var(--dark);
+    border: 1px solid #28334D;
+    border-radius: 6px;
+    overflow: hidden;
+    color: #FFFFFF;
+  }
+  .proj-card img {
+    width: 100%;
+    height: 29mm;
+    object-fit: cover;
+    display: block;
+  }
+  .proj-info {
+    padding: 2mm 2.5mm;
+  }
+  .proj-tag {
+    font-size: 5.8pt;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .proj-title {
+    font-size: 7pt;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 0.6mm;
+    line-height: 1.25;
+  }
+  .proj-bike {
+    font-size: 6.1pt;
+    color: #94A3B8;
+    margin-top: 0.5mm;
+  }
+
+  /* WhatsApp Bubble */
+  .wa-frame {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #EFEAE2;
+  }
+  .wa-header {
+    background: #075E54;
+    color: #FFFFFF;
+    padding: 2.5mm 4mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+  .wa-header span { font-size: 7pt; font-weight: 400; opacity: 0.9; }
+  .wa-body { padding: 3.5mm 4mm; }
+  .wa-bubble {
+    background: #DCF8C6;
+    border-radius: 6px;
+    padding: 3mm 3.8mm;
+    font-size: 7.2pt;
+    color: #111827;
+    line-height: 1.44;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .wa-time {
+    text-align: right;
+    font-size: 6.2pt;
+    color: #64748B;
+    margin-top: 1.2mm;
+  }
+
+  /* Product Thumb */
+  .prod-thumb {
+    width: 9mm;
+    height: 9mm;
+    object-fit: contain;
+    background: #131926;
+    border-radius: 4px;
+    padding: 0.7mm;
+    display: block;
+  }
+
+  /* Step Box */
+  .step-item {
+    display: flex;
+    gap: 2.8mm;
+    align-items: flex-start;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2.4mm 3mm;
+    margin-bottom: 2mm;
+  }
+  .step-num {
+    width: 5.5mm;
+    height: 5.5mm;
+    border-radius: 999px;
+    background: var(--orange);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 7.2pt;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.3mm;
+  }
+  .step-text h5 { font-size: 7.8pt; font-weight: 700; color: var(--dark); }
+  .step-text p { font-size: 7.2pt; color: #4B5563; line-height: 1.35; }
+
+  /* Slots preview */
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2mm;
+  }
+  .slot {
+    border-radius: 5px;
+    padding: 1.8mm 1.5mm;
+    text-align: center;
+    font-size: 6.3pt;
+    border: 1px solid #334155;
+    background: #131926;
+    color: #E2E8F0;
+  }
+  .slot .st { display: block; font-weight: 700; font-size: 6.5pt; }
+  .slot.avail { color: #34D399; }
+  .slot.full { border-color: rgba(239,68,68,0.5); color: #F87171; opacity: 0.7; }
+  .slot.full .st { text-decoration: line-through; color: #94A3B8; }
+  .slot.picked { border-color: var(--orange); background: rgba(255,90,31,0.2); color: var(--orange); }
+  .slot.picked .st { color: #FFFFFF; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<section class="page cover">
+  <div class="cover-top">
+    <div class="cover-eyebrow">Manual Book</div>
+    <div class="cover-badge">
+      <img src="assets/img/logo.jpg" alt="Logo GasService.id">
+      <div>
+        <div class="cover-brand-text">Gas<span>Service.id</span></div>
+        <div class="cover-brand-sub">Bengkel Motor &amp; BikeParts · Hai, Bikers!</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <h1 class="cover-title">Panduan Penggunaan</h1>
+    <div class="cover-subtitle">Website Bengkel Motor &amp; Katalog Suku Cadang GasService.id</div>
+    <div class="cover-rule"></div>
+    <div class="cover-tagline">Your Motorcycle, Our Passion!</div>
+    <div class="cover-pills" style="margin-bottom:7mm;">
+      <span class="cover-pill">Booking Multi-Servis</span>
+      <span class="cover-pill">Slot Jam Anti-Bentrok</span>
+      <span class="cover-pill">Katalog BikeParts &amp; WhatsApp</span>
+    </div>
+    <img src="assets/img/logo-ush.png" alt="Logo Universitas Sugeng Hartono" style="width:20mm;height:20mm;object-fit:contain;margin-bottom:3mm;">
+    <div class="cover-author">Rafael Vincent Neonane</div>
+    <div class="cover-author-meta">
+      NIM 062502080<br>
+      Program Studi Bisnis Digital · Universitas Sugeng Hartono · 2026
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 1: HKI & DAFTAR ISI ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <h2 class="chapter-title" style="border-bottom: 2px solid var(--orange);">Hak Kekayaan Intelektual</h2>
+    <table>
+      <thead>
+        <tr><th style="width:32%">Keterangan</th><th>Data</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Judul karya</strong></td><td>Panduan Penggunaan Website Bengkel Motor &amp; Katalog Suku Cadang GasService.id</td></tr>
+        <tr><td><strong>Pencipta</strong></td><td>Rafael Vincent Neonane · GitHub: <code>rafaelbenitez110723-glitch</code></td></tr>
+        <tr><td><strong>NIM / Program Studi</strong></td><td>062502080 · Bisnis Digital</td></tr>
+        <tr><td><strong>Institusi / Bengkel</strong></td><td>Universitas Sugeng Hartono / GasService.id (Semanggi, Surakarta)</td></tr>
+        <tr><td><strong>Tahun</strong></td><td>2026</td></tr>
+        <tr><td><strong>Website &amp; Repositori</strong></td><td>https://rafaelvingttc.vercel.app/ · github.com/rafaelbenitez110723-glitch/rafaelvin.gt.tc</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-bottom:5mm;">
+      © 2026 GasService.id. Seluruh hak cipta dilindungi. Isi buku panduan ini tidak boleh diperbanyak, disebarluaskan, atau diubah tanpa izin tertulis dari pencipta.
+    </p>
+
+    <h3 class="section-h">Daftar Isi</h3>
+    <div style="margin-bottom:5mm;">
+      <div class="toc-row"><div><span class="ch">Bab 1</span><span class="name">Profil GasService.id</span></div><div class="pg">2</div></div>
+      <div class="toc-row"><div><span class="ch">Bab 2</span><span class="name">Teknologi dan Alur Sistem</span></div><div class="pg">3</div></div>
+      <div class="toc-row"><div><span class="ch">Bab 3</span><span class="name">Daftar Halaman Website &amp; Fitur</span></div><div class="pg">4</div></div>
+      <div class="toc-row"><div><span class="ch">Bab 4</span><span class="name">Pemesanan via WhatsApp &amp; Pembayaran</span></div><div class="pg">9</div></div>
+      <div class="toc-row"><div><span class="ch">Bab 5</span><span class="name">Katalog Layanan &amp; Suku Cadang BikeParts</span></div><div class="pg">10</div></div>
+      <div class="toc-row"><div><span class="ch">Bab 6</span><span class="name">Panduan Pengelola, FAQ, Batasan &amp; Referensi</span></div><div class="pg">11</div></div>
+    </div>
+
+    <h3 class="section-h">Daftar Gambar &amp; Ilustrasi</h3>
+    <div class="fig-grid" style="margin-bottom:5mm;">
+      <div>
+        <div class="fig-row"><div><span class="fid">Gbr 1</span>Bilah navigasi utama (header)</div><div class="fpg">4</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 2</span>Footer website &amp; kontak bengkel</div><div class="fpg">4</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 3</span>Halaman Home: hero video background</div><div class="fpg">5</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 4</span>Halaman About Us: profil &amp; fasilitas</div><div class="fpg">5</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 5</span>SOP 5 langkah &amp; multi-servis</div><div class="fpg">6</div></div>
+      </div>
+      <div>
+        <div class="fig-row"><div><span class="fid">Gbr 6</span>Form booking &amp; slot jam anti-bentrok</div><div class="fpg">6</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 7</span>Galeri 6 proyek perbaikan motor</div><div class="fpg">7</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 8</span>Formulir Kritik &amp; Saran multi-layanan</div><div class="fpg">8</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 9</span>Contoh pesan WhatsApp otomatis</div><div class="fpg">9</div></div>
+        <div class="fig-row"><div><span class="fid">Gbr 10</span>Foto 8 suku cadang BikeParts</div><div class="fpg">10</div></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Cara memakai buku ini.</strong> Pelanggan membaca <strong>Bab 3 sampai Bab 5</strong> untuk memahami navigasi website, booking servis anti-bentrok, katalog BikeParts, dan form Kritik &amp; Saran. Pemilik bengkel atau mekanik membaca <strong>Bab 6</strong> untuk mengelola jadwal slot dan konten website. <strong>Bab 1–2</strong> menjelaskan identitas brand dan teknologi sistem.
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 1</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 2: BAB 1 PROFIL ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 01 · Identitas</div>
+    <h2 class="chapter-title">Profil GasService.id</h2>
+
+    <div class="dark-banner" style="display:flex; align-items:center; gap:5mm;">
+      <img src="assets/img/logo.jpg" alt="Logo GasService.id" style="width:14mm;height:14mm;border-radius:7px;border:1.5px solid var(--orange);object-fit:cover;">
+      <div style="border-left:2px solid var(--orange); padding-left:4mm;">
+        <div style="font-size:12pt; font-weight:800; color:#FFFFFF;">Your Motorcycle, Our Passion!</div>
+        <div style="font-size:7.8pt; color:#CBD5E1;">Servis transparan, diagnosis presisi, dan suku cadang asli untuk pengendara Surakarta.</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      <strong>GasService.id</strong> adalah platform website bengkel sepeda motor dan katalog suku cadang yang berlokasi di <strong>Semanggi, Surakarta, Jawa Tengah</strong>. Platform ini hadir untuk menyelesaikan masalah umum di bengkel konvensional—mulai dari ketidakpastian estimasi biaya jasa hingga antrean menumpuk akibat jadwal mekanik yang bertabrakan. Melalui antarmuka web modern bernuansa gelap-oranye, pengunjung dapat melihat SOP kerja, menggabungkan beberapa paket servis sekaligus, memilih slot jam mekanik anti-bentrok, memesan suku cadang <em>BikeParts</em>, serta mengirimkan kritik dan saran langsung ke pemilik bengkel.
+    </p>
+
+    <div class="grid-2" style="margin-bottom:4mm;">
+      <div class="card">
+        <h4>Visi</h4>
+        <p>Menjadi bengkel motor modern dan platform layanan otomotif terpercaya di Surakarta yang mengedepankan kejujuran diagnosis, transparansi biaya, dan kenyamanan pelanggan.</p>
+      </div>
+      <div class="card dark">
+        <h4>Filosofi Brand</h4>
+        <p>“Transparan &amp; No Gimmick.” Kami hanya mengganti komponen yang memang aus atau berisiko, menjelaskan kondisi motor dengan bahasa sederhana, dan menyerahkan kembali part bekas kepada pemilik.</p>
+      </div>
+    </div>
+
+    <h3 class="section-h">4 Pilar Pelayanan</h3>
+    <div class="grid-4" style="margin-bottom:4.5mm;">
+      <div class="card">
+        <div style="color:var(--orange);font-weight:800;font-size:9.5pt;margin-bottom:1mm;">01</div>
+        <h4>Kejujuran Total</h4>
+        <p>Hanya merekomendasikan penggantian part yang benar-benar diperlukan tanpa rekayasa.</p>
+      </div>
+      <div class="card">
+        <div style="color:var(--orange);font-weight:800;font-size:9.5pt;margin-bottom:1mm;">02</div>
+        <h4>Diagnosis Presisi</h4>
+        <p>Menggunakan avometer digital, fuel pressure tester, dan scanner OBD untuk analisis akurat.</p>
+      </div>
+      <div class="card">
+        <div style="color:var(--orange);font-weight:800;font-size:9.5pt;margin-bottom:1mm;">03</div>
+        <h4>Edukasi Perawatan</h4>
+        <p>Mekanik aktif berbagi tips hemat BBM, jadwal ganti oli, dan perawatan harian.</p>
+      </div>
+      <div class="card">
+        <div style="color:var(--orange);font-weight:800;font-size:9.5pt;margin-bottom:1mm;">04</div>
+        <h4>Garansi Servis</h4>
+        <p>Jaminan garansi pengerjaan 7 hingga 30 hari sesuai jenis layanan yang dikerjakan.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:4.5mm;">
+      <div>
+        <h3 class="section-h" style="margin-top:0;">Konsep &amp; Target Pasar</h3>
+        <ul class="clean">
+          <li><strong>Konsep:</strong> Bengkel motor modern terpadu (servis rutin, CVT matic, kelistrikan, overhaul, pengereman, darurat, &amp; toko suku cadang).</li>
+          <li><strong>Target pasar:</strong> Pengendara motor harian (matic, bebek, sport), mahasiswa, pekerja komuter, dan pengguna di area Surakarta &amp; sekitarnya.</li>
+          <li><strong>Rentang biaya:</strong> Jasa servis Rp 25.000 – Rp 1.000.000; suku cadang BikeParts Rp 20.000 – Rp 235.000.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="section-h" style="margin-top:0;">Lokasi &amp; Fasilitas Bengkel</h3>
+        <p class="small" style="color:#272E3B; margin-bottom:2mm;">
+          <strong>Semanggi, Surakarta, Jawa Tengah</strong><br>
+          Terintegrasi petunjuk arah Google Maps pada halaman utama.
+        </p>
+        <p class="small"><strong>Jam slot layanan:</strong> 8 slot per hari (08:30 – 18:00 WIB).<br>
+        <strong>Fasilitas:</strong> Free High-Speed WiFi, kopi &amp; air mineral gratis, ruang tunggu nyaman, dan pembayaran QRIS/Transfer/Tunai.</p>
+      </div>
+    </div>
+
+    <h3 class="section-h">Informasi Kontak Resmi</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="eyebrow" style="font-size:6pt;margin-bottom:0.8mm;">WhatsApp Resmi</div>
+        <div style="font-size:9pt;font-weight:800;color:var(--dark);">0882-3328-4263</div>
+        <p>Satu-satunya saluran chat, booking, order &amp; darurat</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="font-size:6pt;margin-bottom:0.8mm;">Email Dukungan</div>
+        <div style="font-size:7.6pt;font-weight:800;color:var(--dark);">GasService@gmail.com</div>
+        <p>Kritik, saran &amp; informasi</p>
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="font-size:6pt;margin-bottom:0.8mm;">Website Publik</div>
+        <div style="font-size:7.2pt;font-weight:800;color:var(--dark);">rafaelvingttc.vercel.app</div>
+        <p>Domain: rafaelvin.gt.tc</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 2</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 3: BAB 2 TEKNOLOGI ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 02 · Sistem</div>
+    <h2 class="chapter-title">Teknologi dan Alur Sistem</h2>
+
+    <div class="dark-banner">
+      <strong>GasService.id adalah WEBSITE STATIS RESPONSIF.</strong> Pelanggan membukanya langsung melalui browser (Chrome, Edge, Firefox, atau Safari) di komputer maupun handphone. <strong>Tidak ada aplikasi yang harus diunduh atau diinstal.</strong>
+    </div>
+
+    <h3 class="section-h">Teknologi yang Digunakan</h3>
+    <table>
+      <thead>
+        <tr><th style="width:20%">Lapisan</th><th style="width:30%">Teknologi</th><th>Fungsi dalam Sistem</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Front End</strong></td><td>HTML5, CSS3, JavaScript (Vanilla ES6+)</td><td>Menyusun 6 halaman responsif, keranjang multi-servis, filter pencarian langsung, multi-select kritik &amp; saran, dan validasi form booking.</td></tr>
+        <tr><td><strong>UI &amp; Ikon</strong></td><td>Tailwind CSS (CDN), Google Fonts Poppins, Font Awesome 6.5.1</td><td>Membentuk tema gelap industrial (<code>#0B0F17</code>) dengan aksen oranye (<code>#FF5A1F</code>), tipografi rapi, dan ikon otomotif.</td></tr>
+        <tr><td><strong>State &amp; Slot</strong></td><td>Browser <code>localStorage</code> &amp; Memori Sesi JS</td><td>Menyimpan peta jadwal slot terisi (<code>haibikers_booked_slots</code> per tanggal) untuk mencegah bentrokan jam serta data keranjang belanja.</td></tr>
+        <tr><td><strong>Integrasi</strong></td><td>WhatsApp Click-to-Chat (<code>wa.me/6288233284263</code>), <code>mailto:</code>, Maps</td><td>Mengirim format booking servis, order BikeParts, dan masukan pelanggan langsung ke WhatsApp/Email resmi serta navigasi Google Maps.</td></tr>
+        <tr><td><strong>Media Lokal</strong></td><td>Video MP4 (<code>assets/video/hero.mp4</code>), JPG &amp; SVG (<code>assets/img/</code>)</td><td>Video background hero autoplay tanpa suara, logo custom, 6 foto proyek motor asli, dan 8 foto suku cadang BikeParts.</td></tr>
+        <tr><td><strong>Hosting &amp; Kode</strong></td><td>Vercel &amp; GitHub</td><td>Menayangkan situs web statis secara otomatis setiap kali ada pembaruan kode pada repositori GitHub.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2" style="margin-bottom:4mm;">
+      <div>
+        <h3 class="section-h" style="margin-top:1mm;">Kebutuhan Pengguna</h3>
+        <ul class="clean">
+          <li>Smartphone Android/iOS, tablet, atau laptop/PC.</li>
+          <li>Browser versi terbaru dengan JavaScript aktif.</li>
+          <li>Koneksi internet aktif untuk memuat halaman.</li>
+          <li>Aplikasi WhatsApp atau WhatsApp Web untuk mengirim pesan booking, pesanan part, dan masukan.</li>
+          <li>Tidak wajib membuat akun atau login.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="section-h" style="margin-top:1mm;">Peran Pengguna</h3>
+        <ul class="clean">
+          <li><strong>Pelanggan (Servis):</strong> Membaca SOP, memilih paket multi-servis, mengunci slot jam mekanik, dan mengirim booking.</li>
+          <li><strong>Pelanggan (BikeParts):</strong> Mencari/menyaring suku cadang, mengelola keranjang, dan memesan via WhatsApp.</li>
+          <li><strong>Pengelola / Mekanik:</strong> Menerima pesan WA terformat, menjalankan SOP 5 langkah, mereset slot, dan memperbarui harga/produk.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-h">Alur Kerja &amp; Transaksi End-to-End</h3>
+    <div class="flow-label">Alur 1 · Booking Servis Motor</div>
+    <div class="flow-row">
+      <div class="flow-step">Pilih &ge; 1 Paket</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Isi Data &amp; Tanggal</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step orange">Pilih Jam Tersedia</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Kunci Slot &amp; WA</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step cream">Konfirmasi &amp; Servis</div>
+    </div>
+
+    <div class="flow-label">Alur 2 · Pembelian Suku Cadang (BikeParts)</div>
+    <div class="flow-row">
+      <div class="flow-step">Cari / Filter Kategori</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">+ Keranjang</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step orange">Cek Total Perkiraan</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">Pesan via WA</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step cream">Ambil / Pasang</div>
+    </div>
+
+    <div class="flow-label">Alur 3 · Pengelola &amp; Mekanik</div>
+    <div class="flow-row">
+      <div class="flow-step cream">Terima Pesan WA</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step cream">Konfirmasi Stall</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step orange">SOP 5 Langkah</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step cream">Serahkan Part Bekas</div><span class="flow-arrow">&rarr;</span>
+      <div class="flow-step cream">Reset Slot (Bila Batal)</div>
+    </div>
+
+    <div class="callout" style="margin-top:2.5mm;">
+      <strong>Mekanisme Seed Simulasi Jadwal.</strong> Saat pertama kali dibuka, fungsi <code>getBookedSlotsMap()</code> menandai slot <strong>09:30 – 10:30</strong> pada hari esok sebagai <em>Penuh</em> di <code>localStorage</code>. Tujuannya agar pengunjung dapat langsung melihat perbedaan status slot terisi (merah tercoret) dan tersedia (hijau).
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 3</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 4: BAB 3 DAFTAR HALAMAN ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 03 · Halaman Website</div>
+    <h2 class="chapter-title">Daftar Halaman Website</h2>
+    <p class="lead">
+      Seluruh 6 halaman website <strong>GasService.id</strong> dihubungkan oleh bilah navigasi (header) yang konsisten di bagian atas dan informasi kontak lengkap di bagian footer. Pada layar ponsel, menu navigasi otomatis berubah menjadi tombol hamburger.
+    </p>
+
+    <div class="mockup-box" style="margin-bottom:1.5mm;">
+      <div class="mock-nav">
+        <div class="mock-nav-brand">
+          <img src="assets/img/logo.jpg" alt="Logo">
+          <div>Gas<span>Service.id</span><div style="font-size:4.5pt;color:#94A3B8;font-weight:500;letter-spacing:0.12em;">HAI, BIKERS!</div></div>
+        </div>
+        <div class="mock-nav-links">
+          <span class="active">Home</span>
+          <span>About Us</span>
+          <span>Services<span class="mock-badge">Lengkap</span></span>
+          <span>BikeParts<span class="mock-badge">Toko</span></span>
+          <span>Projects</span>
+          <span>Kritik &amp; Saran</span>
+        </div>
+        <div class="mock-nav-cta">Booking Servis</div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:4mm;"><strong>Gambar 1.</strong> Bilah navigasi utama (header): logo GasService.id di kiri, 6 tautan halaman di tengah, ikon pencarian &amp; keranjang, serta tombol oranye Booking Servis di kanan.</div>
+
+    <table>
+      <thead>
+        <tr><th style="width:5%">No</th><th style="width:19%">Halaman</th><th style="width:18%">Berkas</th><th>Fungsi Utama</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Home</strong></td><td><code>index.html</code></td><td>Beranda hero video background mekanik, 6 kategori layanan ringkas, etalase 8 produk BikeParts, 4 testimoni pelanggan, dan lokasi Google Maps.</td></tr>
+        <tr><td>2</td><td><strong>About Us</strong></td><td><code>about.html</code></td><td>Cerita berdirinya bengkel, filosofi <em>Transparan &amp; No Gimmick</em>, 4 pilar pelayanan, dan 4 fasilitas bengkel.</td></tr>
+        <tr><td>3</td><td><strong>Services</strong></td><td><code>services.html</code></td><td>SOP 5 langkah pengerjaan, 6 paket servis lengkap, keranjang multi-servis (<code>+ Paket</code>), dan modal booking slot jam mekanik anti-bentrok.</td></tr>
+        <tr><td>4</td><td><strong>BikeParts</strong></td><td><code>bikeparts.html</code></td><td>Katalog 8 suku cadang asli dengan pencarian real-time, filter 5 kategori, keranjang belanja, dan checkout ke WhatsApp.</td></tr>
+        <tr><td>5</td><td><strong>Projects</strong></td><td><code>projects.html</code></td><td>Galeri 6 studi kasus perbaikan motor nyata (kelistrikan, CVT, overhaul, Bi-LED, rem, mesin) lengkap dengan foto dan solusi.</td></tr>
+        <tr><td>6</td><td><strong>Kritik &amp; Saran</strong></td><td><code>feedback.html</code></td><td>Formulir evaluasi pelanggan dengan rating bintang, multi-select layanan, kotak info otomatis, mode anonim, dan kirim via WhatsApp/Email.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-h">Ikon &amp; Utilitas pada Header</h3>
+    <table>
+      <thead>
+        <tr><th style="width:26%">Elemen</th><th>Tujuan / Fungsi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Ikon Pencarian</strong></td><td>Pintasan pencarian cepat pada halaman utama atau katalog suku cadang.</td></tr>
+        <tr><td><strong>Ikon Keranjang (Badge)</strong></td><td>Menampilkan jumlah item sparepart atau paket servis yang dipilih; diklik untuk membuka ringkasan pesanan.</td></tr>
+        <tr><td><strong>Tombol Booking Servis</strong></td><td>Membuka modal formulir penjadwalan servis dan pemilihan slot jam mekanik dari halaman Home/Services.</td></tr>
+        <tr><td><strong>Menu Hamburger (Mobile)</strong></td><td>Tampil otomatis pada layar ponsel untuk membuka daftar 6 halaman beserta tombol chat WhatsApp mekanik.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mockup-box" style="margin-top:2mm; padding:4.5mm 5mm; color:#94A3B8; font-size:6.8pt;">
+      <div style="display:grid; grid-template-columns:1.3fr 1fr 1fr 1.1fr; gap:4mm;">
+        <div>
+          <div class="mock-nav-brand" style="margin-bottom:1.5mm;">
+            <img src="assets/img/logo.jpg" alt="Logo" style="width:6mm;height:6mm;">
+            <div>Gas<span>Service.id</span></div>
+          </div>
+          <div style="line-height:1.4;font-size:6.2pt;">Membantu pengendara merawat dan menjaga performa sepeda motor. Your Motorcycle, Our Passion!</div>
+        </div>
+        <div>
+          <div style="color:#FFFFFF;font-weight:700;margin-bottom:1.2mm;">Useful Links</div>
+          <div style="line-height:1.55;font-size:6.2pt;">Home · About Us<br>Services · BikeParts<br>Projects · Kritik &amp; Saran</div>
+        </div>
+        <div>
+          <div style="color:#FFFFFF;font-weight:700;margin-bottom:1.2mm;">Layanan Unggulan</div>
+          <div style="line-height:1.55;font-size:6.2pt;">General Service · CVT<br>Electrical System<br>Engine Overhaul</div>
+        </div>
+        <div>
+          <div style="color:#FFFFFF;font-weight:700;margin-bottom:1.2mm;">Contact Information</div>
+          <div style="display:inline-block;background:#10B981;color:#FFF;padding:1mm 2.5mm;border-radius:3px;font-weight:700;font-size:6.2pt;margin-bottom:1.2mm;">Chat WA: 0882-3328-4263</div>
+          <div style="font-size:6.2pt;">GasService@gmail.com<br>Semanggi, Surakarta</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #1E293B; margin-top:3mm; padding-top:2mm; display:flex; justify-content:space-between; font-size:6pt;">
+        <span>© 2026 GasService.id. All rights reserved.</span>
+        <span>Crafted for Riders · Surakarta</span>
+      </div>
+    </div>
+    <div class="caption"><strong>Gambar 2.</strong> Footer website (tampil konsisten di semua halaman): profil GasService.id, tautan navigasi, daftar layanan unggulan, tombol WhatsApp resmi, dan alamat bengkel.</div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 4</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 5: 3.1 HOME & 3.2 ABOUT ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 03 · Halaman Website</div>
+    <h2 class="chapter-title">3.1 Home dan 3.2 About Us</h2>
+
+    <h3 class="section-h" style="margin-top:0;">3.1 Halaman Home (<code>index.html</code>)</h3>
+    <div class="mockup-box" style="position:relative; height:64mm; margin-bottom:1.5mm;">
+      <img src="assets/img/project-overhaul.jpg" alt="Hero Background Preview" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.42;">
+      <div style="position:relative; z-index:2; height:100%; padding:5mm 6mm; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(90deg, rgba(11,15,23,0.92) 0%, rgba(11,15,23,0.52) 60%, rgba(11,15,23,0.2) 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; height:100%;">
+          <div style="max-width:66%; color:#FFFFFF;">
+            <span style="display:inline-block;font-size:5.8pt;font-weight:700;color:var(--orange);border:1px solid rgba(255,90,31,0.5);background:rgba(255,90,31,0.16);padding:0.8mm 2.5mm;border-radius:999px;margin-bottom:2mm;">BENGKEL SERVIS &amp; PERAWATAN MOTOR TERPERCAYA</span>
+            <div style="font-size:17pt;font-weight:900;line-height:1.12;margin-bottom:2mm;">Best Bike Repair <br><span style="color:var(--orange);">&amp; Maintenance Services</span></div>
+            <div style="font-size:6.8pt;color:#E2E8F0;line-height:1.4;margin-bottom:3mm;">Professional two-wheeler servicing, repairs, detailing performance upgrades. Trusted by riders for precision, honest diagnosis, and care.</div>
+            <div style="display:flex;gap:2.5mm;margin-bottom:3.5mm;">
+              <span style="background:var(--orange);color:#FFF;padding:1.4mm 4mm;border-radius:999px;font-size:6.8pt;font-weight:700;">Book Service</span>
+              <span style="border:1px solid #94A3B8;color:#FFF;padding:1.4mm 4mm;border-radius:999px;font-size:6.8pt;font-weight:600;">View All Services &rarr;</span>
+            </div>
+            <div style="display:flex;gap:6mm;border-top:1px solid rgba(255,255,255,0.2);padding-top:2mm;">
+              <div><strong style="font-size:9pt;">500+</strong><br><span style="font-size:5.8pt;color:#CBD5E1;">Motor Ditangani</span></div>
+              <div><strong style="font-size:9pt;color:var(--orange);">4.9/5</strong><br><span style="font-size:5.8pt;color:#CBD5E1;">Rating Kepuasan</span></div>
+              <div><strong style="font-size:9pt;">100%</strong><br><span style="font-size:5.8pt;color:#CBD5E1;">Sparepart Asli</span></div>
+            </div>
+          </div>
+          <div style="width:45mm;background:rgba(26,34,52,0.9);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:3mm;color:#FFF;">
+            <div style="font-size:7pt;font-weight:700;color:var(--orange);">Garansi Servis Terjamin</div>
+            <div style="font-size:5.9pt;color:#CBD5E1;margin-top:0.8mm;line-height:1.35;">Pengecekan teliti, mekanik ahli &amp; ramah untuk performa motor terbaik Anda.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:3mm;"><strong>Gambar 3.</strong> Representasi tata letak Hero Home dengan video background mekanik (<code>assets/video/hero.mp4</code>) yang diputar otomatis berulang tanpa suara, dan kartu Garansi Servis Terjamin di pojok kanan bawah.</div>
+
+    <div class="grid-2" style="margin-bottom:5mm;">
+      <div class="card">
+        <h4>Fungsi Halaman Home</h4>
+        <p>Pintu masuk utama yang memperkenalkan keunggulan bengkel GasService.id dan mengarahkan pengunjung langsung ke pemesanan servis atau katalog suku cadang.</p>
+      </div>
+      <div class="card">
+        <h4>Fitur Utama</h4>
+        <p>• Hero video background full-width (<code>autoplay muted loop playsinline</code>).<br>
+        • Statistik kepercayaan, 6 kategori layanan ringkas, etalase 8 produk BikeParts, 4 testimoni pelanggan, dan petunjuk arah Google Maps.</p>
+      </div>
+    </div>
+
+    <h3 class="section-h">3.2 Halaman About Us (<code>about.html</code>)</h3>
+    <div class="mockup-box" style="padding:4.5mm; margin-bottom:1.5mm;">
+      <div style="display:grid; grid-template-columns:1fr 1.2fr; gap:4mm; align-items:center;">
+        <img src="assets/img/project-mesin.jpg" alt="Bengkel GasService.id" style="width:100%;height:36mm;object-fit:cover;border-radius:6px;border:1px solid #28334D;">
+        <div style="color:#FFFFFF;">
+          <div style="font-size:6pt;font-weight:700;color:var(--orange);letter-spacing:0.12em;">CERITA KAMI</div>
+          <div style="font-size:11.5pt;font-weight:800;line-height:1.2;margin:1mm 0 2mm;">Berawal Dari Keresahan Para Pengendara Sepeda Motor</div>
+          <div style="font-size:6.5pt;color:#CBD5E1;line-height:1.4;margin-bottom:2.5mm;">GasService.id hadir dengan komunikasi dua arah, diagnosis transparan tanpa rekayasa, dan edukasi perawatan jangka panjang.</div>
+          <div style="display:flex;gap:2.5mm;">
+            <span style="background:#131926;border:1px solid #28334D;padding:1.5mm 3mm;border-radius:4px;font-size:6.5pt;"><strong style="color:var(--orange);">100%</strong> Sparepart Asli</span>
+            <span style="background:#131926;border:1px solid #28334D;padding:1.5mm 3mm;border-radius:4px;font-size:6.5pt;"><strong style="color:#34D399;">Garansi</strong> Pengerjaan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:3mm;"><strong>Gambar 4.</strong> Halaman About Us: menceritakan latar belakang bengkel, 4 pilar pelayanan, dan 4 fasilitas ruang tunggu di Semanggi, Surakarta.</div>
+
+    <div class="grid-4">
+      <div class="card"><h4>Free WiFi</h4><p>Akses internet cepat di area tunggu bengkel.</p></div>
+      <div class="card"><h4>Kopi &amp; Air Mineral</h4><p>Minuman gratis selama motor diservis.</p></div>
+      <div class="card"><h4>Ruang Tunggu Nyaman</h4><p>Area bersih &amp; bisa memantau pengerjaan.</p></div>
+      <div class="card"><h4>Bayar QRIS/Transfer</h4><p>Mendukung pembayaran tunai maupun non-tunai.</p></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 5</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 6: 3.3 SERVICES & BOOKING ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 03 · Halaman Website</div>
+    <h2 class="chapter-title">3.3 Services &amp; Booking Anti-Bentrok</h2>
+
+    <h3 class="section-h" style="margin-top:0;">Standar Operasional Prosedur (SOP) 5 Langkah</h3>
+    <div class="mockup-box" style="padding:4mm; margin-bottom:1.5mm;">
+      <div style="text-align:center;color:#FFF;font-size:9pt;font-weight:800;margin-bottom:3mm;">Mengapa Servis di GasService.id Berbeda?</div>
+      <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:2mm;">
+        <div style="background:#131926;border:1px solid #28334D;border-radius:5px;padding:2.2mm;text-align:center;color:#CBD5E1;font-size:6pt;">
+          <div style="width:4.5mm;height:4.5mm;border-radius:99px;background:var(--orange);color:#FFF;font-weight:800;margin:0 auto 1.2mm;line-height:4.5mm;">1</div>
+          <strong style="color:#FFF;display:block;">Cek &amp; Diagnosis</strong>Gratis cek fisik &amp; test ride awal
+        </div>
+        <div style="background:#131926;border:1px solid #28334D;border-radius:5px;padding:2.2mm;text-align:center;color:#CBD5E1;font-size:6pt;">
+          <div style="width:4.5mm;height:4.5mm;border-radius:99px;background:var(--orange);color:#FFF;font-weight:800;margin:0 auto 1.2mm;line-height:4.5mm;">2</div>
+          <strong style="color:#FFF;display:block;">Estimasi Terbuka</strong>Info harga sebelum bongkar
+        </div>
+        <div style="background:#131926;border:1px solid #28334D;border-radius:5px;padding:2.2mm;text-align:center;color:#CBD5E1;font-size:6pt;">
+          <div style="width:4.5mm;height:4.5mm;border-radius:99px;background:var(--orange);color:#FFF;font-weight:800;margin:0 auto 1.2mm;line-height:4.5mm;">3</div>
+          <strong style="color:#FFF;display:block;">Pengerjaan Teliti</strong>Kunci torsi &amp; avometer digital
+        </div>
+        <div style="background:#131926;border:1px solid #28334D;border-radius:5px;padding:2.2mm;text-align:center;color:#CBD5E1;font-size:6pt;">
+          <div style="width:4.5mm;height:4.5mm;border-radius:99px;background:var(--orange);color:#FFF;font-weight:800;margin:0 auto 1.2mm;line-height:4.5mm;">4</div>
+          <strong style="color:#FFF;display:block;">Part Bekas</strong>Dikembalikan ke pemilik motor
+        </div>
+        <div style="background:#131926;border:1px solid #28334D;border-radius:5px;padding:2.2mm;text-align:center;color:#CBD5E1;font-size:6pt;">
+          <div style="width:4.5mm;height:4.5mm;border-radius:99px;background:var(--orange);color:#FFF;font-weight:800;margin:0 auto 1.2mm;line-height:4.5mm;">5</div>
+          <strong style="color:#FFF;display:block;">Garansi 7–30 Hari</strong>Cek ulang gratis bila ada kendala
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:4mm;"><strong>Gambar 5.</strong> SOP 5 langkah pengerjaan di halaman <code>services.html</code> beserta fitur keranjang multi-servis (<code>+ Paket</code>).</div>
+
+    <h3 class="section-h">Formulir Booking &amp; 8 Slot Jam Mekanik Anti-Bentrok</h3>
+    <div class="mockup-box" style="padding:4.5mm 5mm; margin-bottom:1.5mm;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #28334D;padding-bottom:2mm;margin-bottom:3mm;">
+        <div>
+          <div style="font-size:5.8pt;color:var(--orange);font-weight:700;letter-spacing:0.12em;">FORM PENJADWALAN SERVIS</div>
+          <div style="font-size:10pt;font-weight:800;color:#FFF;">Jadwalkan Servis Motormu</div>
+        </div>
+        <div style="font-size:6.3pt;color:#CBD5E1;">2 Paket Dipilih · <strong style="color:var(--orange);">Rp 90.000 – Rp 145.000</strong></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-bottom:3mm;font-size:6.3pt;color:#94A3B8;">
+        <div style="background:#131926;border:1px solid #28334D;padding:1.8mm 2.5mm;border-radius:4px;">Nama Lengkap: <strong style="color:#FFF;">Raka Pratama</strong></div>
+        <div style="background:#131926;border:1px solid #28334D;padding:1.8mm 2.5mm;border-radius:4px;">No. WA: <strong style="color:#FFF;">0812-xxxx-xxxx</strong></div>
+        <div style="background:#131926;border:1px solid #28334D;padding:1.8mm 2.5mm;border-radius:4px;">Tipe Motor: <strong style="color:#FFF;">Honda Vario 160</strong></div>
+        <div style="background:#131926;border:1px solid #28334D;padding:1.8mm 2.5mm;border-radius:4px;">Tanggal: <strong style="color:var(--orange);">Besok (Min. Hari Ini)</strong></div>
+      </div>
+      <div style="font-size:6.3pt;color:#CBD5E1;font-weight:700;margin-bottom:1.5mm;display:flex;justify-content:space-between;">
+        <span>Pilih Jam Mekanik (WIB)</span>
+        <span style="font-weight:400;"><span style="color:#34D399;">● Tersedia</span> &nbsp; <span style="color:#F87171;">● Penuh</span> &nbsp; <span style="color:var(--orange);">● Dipilih</span></span>
+      </div>
+      <div class="slot-grid">
+        <div class="slot avail"><span class="st">08:30 – 09:30</span>Tersedia</div>
+        <div class="slot full"><span class="st">09:30 – 10:30</span>Penuh</div>
+        <div class="slot picked"><span class="st">10:30 – 11:30</span>Dipilih</div>
+        <div class="slot avail"><span class="st">12:00 – 13:00</span>Tersedia</div>
+        <div class="slot avail"><span class="st">13:30 – 14:30</span>Tersedia</div>
+        <div class="slot avail"><span class="st">14:30 – 15:30</span>Tersedia</div>
+        <div class="slot avail"><span class="st">15:30 – 16:30</span>Tersedia</div>
+        <div class="slot avail"><span class="st">17:00 – 18:00</span>Tersedia</div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:3.5mm;"><strong>Gambar 6.</strong> Modal Formulir Booking Servis: kalkulasi total biaya &amp; durasi otomatis serta 8 slot jam mekanik anti-bentrok berbasis <code>localStorage</code>.</div>
+
+    <div class="step-item"><div class="step-num">1</div><div class="step-text"><h5>Pilih Satu atau Banyak Paket (+ Paket)</h5><p>Klik <strong>+ Paket</strong> pada beberapa kartu layanan (misalnya General Service + CVT Service) atau centang langsung di dalam modal booking. Total biaya jasa dan estimasi waktu pengerjaan dihitung otomatis.</p></div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-text"><h5>Isi Identitas &amp; Tanggal Servis</h5><p>Lengkapi Nama Lengkap, Nomor WhatsApp aktif, Merk &amp; Tipe Motor, serta pilih tanggal servis (minimal hari berjalan).</p></div></div>
+    <div class="step-item"><div class="step-num">3</div><div class="step-text"><h5>Pilih Slot Jam Tersedia</h5><p>Klik salah satu slot bertanda hijau <strong>Tersedia</strong>. Slot merah tercoret <strong>Penuh</strong> sudah terisi pelanggan lain sehingga tidak bisa dipilih ulang.</p></div></div>
+    <div class="step-item"><div class="step-num">4</div><div class="step-text"><h5>Kirim &amp; Kunci Jadwal via WhatsApp</h5><p>Sistem mengecek ulang ketersediaan slot, mengunci jam tersebut di browser, lalu membuka WhatsApp dengan format pesan booking lengkap.</p></div></div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 6</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 7: 3.4 BIKEPARTS & 3.5 PROJECTS ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 03 · Halaman Website</div>
+    <h2 class="chapter-title">3.4 BikeParts dan 3.5 Projects</h2>
+
+    <h3 class="section-h" style="margin-top:0;">3.4 Halaman BikeParts (<code>bikeparts.html</code>)</h3>
+    <div class="grid-2" style="margin-bottom:4mm;">
+      <div class="card">
+        <h4>Fungsi Halaman</h4>
+        <p>Etalase suku cadang asli dan aftermarket berkualitas untuk motor matic, bebek, dan sport. Pelanggan dapat membeli satuan atau menggabungkan beberapa barang sekaligus melalui keranjang belanja menuju WhatsApp.</p>
+      </div>
+      <div class="card">
+        <h4>Fitur Pencarian &amp; Filter</h4>
+        <p>• Kolom pencarian real-time berdasarkan nama produk.<br>
+        • Filter 5 kategori: <em>Oli &amp; Pelumas</em>, <em>Komponen CVT</em>, <em>Kelistrikan &amp; Aki</em>, <em>Pengereman</em>, dan <em>Busi &amp; Pengapian</em>.<br>
+        • Keranjang belanja otomatis menghitung Total Perkiraan.</p>
+      </div>
+    </div>
+
+    <div class="step-item"><div class="step-num">1</div><div class="step-text"><h5>Cari atau Saring Suku Cadang</h5><p>Ketik nama part (Motul, Roller, Aki, V-Belt, Kampas, Busi) atau pilih tab kategori yang diinginkan.</p></div></div>
+    <div class="step-item"><div class="step-num">2</div><div class="step-text"><h5>Tambahkan ke Keranjang (+Keranjang)</h5><p>Klik <strong>+Keranjang</strong> untuk menggabungkan beberapa item (badge jumlah di header bertambah otomatis) atau klik <strong>Pesan WA</strong> untuk pesan satuan cepat.</p></div></div>
+    <div class="step-item" style="margin-bottom:5mm;"><div class="step-num">3</div><div class="step-text"><h5>Checkout ke WhatsApp</h5><p>Klik ikon keranjang di kanan atas, periksa daftar barang &amp; Total Perkiraan, lalu tekan <strong>Pesan Semua via WhatsApp</strong> untuk konfirmasi stok dan opsi pemasangan di bengkel.</p></div></div>
+
+    <h3 class="section-h">3.5 Halaman Projects (<code>projects.html</code>) — 6 Studi Kasus Nyata</h3>
+    <p class="lead" style="margin-bottom:2.5mm;">
+      Seluruh kartu proyek telah dilengkapi <strong>foto servis motor lokal</strong> yang sesuai dengan jenis perbaikan dan filter kategori (<em>Semua</em>, <em>Kelistrikan &amp; Lampu</em>, <em>CVT Matic</em>, <em>Overhaul Mesin</em>, dan <em>Pengereman</em>).
+    </p>
+    <div class="proj-grid" style="margin-bottom:1.5mm;">
+      <div class="proj-card">
+        <img src="assets/img/project-kelistrikan.jpg" alt="Kelistrikan Vario">
+        <div class="proj-info">
+          <div class="proj-tag">Kelistrikan Bodi</div>
+          <div class="proj-title">Starter Mati &amp; Jalur Kabel</div>
+          <div class="proj-bike">Honda Vario 150 · 3 Jam</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img src="assets/img/project-cvt.jpg" alt="CVT NMAX">
+        <div class="proj-info">
+          <div class="proj-tag">CVT Matic</div>
+          <div class="proj-title">Atasi Gredek &amp; Setting Roller</div>
+          <div class="proj-bike">Yamaha NMAX 155 · 45 Menit</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img src="assets/img/project-overhaul.jpg" alt="Overhaul Beat">
+        <div class="proj-info">
+          <div class="proj-tag">Overhaul Mesin</div>
+          <div class="proj-title">Mesin Ngebul Putih &amp; Oli Habis</div>
+          <div class="proj-bike">Honda Beat FI · 1.5 Hari</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img src="assets/img/project-biled.jpg" alt="Bi-LED Aerox">
+        <div class="proj-info">
+          <div class="proj-tag">Kelistrikan &amp; Lampu</div>
+          <div class="proj-title">Instalasi Bi-LED &amp; Relay Set</div>
+          <div class="proj-bike">Yamaha Aerox 155 · 4 Jam</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img src="assets/img/project-rem.jpg" alt="Rem KLX">
+        <div class="proj-info">
+          <div class="proj-tag">Pengereman</div>
+          <div class="proj-title">Rem Depan Macet &amp; DOT 4</div>
+          <div class="proj-bike">Kawasaki KLX 150 · 1 Jam</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <img src="assets/img/project-mesin.jpg" alt="Restorasi Supra">
+        <div class="proj-info">
+          <div class="proj-tag">Mesin &amp; Transmisi</div>
+          <div class="proj-title">Penyegaran Mesin 10 Tahun</div>
+          <div class="proj-bike">Honda Supra X 125 · 1 Hari</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption"><strong>Gambar 7.</strong> Enam dokumentasi studi kasus perbaikan motor pada halaman <code>projects.html</code> lengkap dengan keluhan awal, solusi mekanik GasService.id, durasi, dan jaminan garansi.</div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 7</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 8: 3.6 KRITIK & SARAN ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 03 · Halaman Website</div>
+    <h2 class="chapter-title">3.6 Kritik &amp; Saran (<code>feedback.html</code>)</h2>
+    <p class="lead">
+      Halaman <strong>Kritik &amp; Saran</strong> dirancang ringkas, rapi, dan mudah digunakan agar pengendara dapat mengevaluasi kualitas layanan GasService.id—baik untuk satu layanan maupun <strong>beberapa layanan sekaligus (multi-select)</strong>—dan langsung mengirimkannya melalui WhatsApp atau Email resmi.
+    </p>
+
+    <div class="mockup-box" style="padding:5mm; margin-bottom:1.5mm; color:#FFFFFF;">
+      <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:4mm; padding-bottom:3mm; border-bottom:1px solid #28334D; margin-bottom:3mm;">
+        <div>
+          <div style="font-size:5.8pt;color:#94A3B8;font-weight:700;letter-spacing:0.1em;margin-bottom:1.5mm;">PENILAIAN *</div>
+          <div style="background:#131926;border:1px solid #28334D;border-radius:5px;padding:2mm 3mm;color:#FBBF24;font-size:10pt;letter-spacing:1.5px;">★★★★★</div>
+          <div style="font-size:6.2pt;color:#FBBF24;font-weight:700;margin-top:1mm;">5/5 · Sangat Puas</div>
+        </div>
+        <div>
+          <div style="font-size:5.8pt;color:#94A3B8;font-weight:700;letter-spacing:0.1em;margin-bottom:1.5mm;">JENIS MASUKAN *</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5mm;font-size:6.5pt;">
+            <div style="background:rgba(255,90,31,0.2);border:1px solid var(--orange);color:var(--orange);padding:1.5mm;border-radius:4px;text-align:center;font-weight:700;">Saran</div>
+            <div style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1.5mm;border-radius:4px;text-align:center;">Kritik</div>
+            <div style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1.5mm;border-radius:4px;text-align:center;">Pujian</div>
+            <div style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1.5mm;border-radius:4px;text-align:center;">Request Part</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:3mm; padding-bottom:3mm; border-bottom:1px solid #28334D;">
+        <div style="display:flex;justify-content:space-between;font-size:5.8pt;margin-bottom:1.5mm;">
+          <span style="color:#94A3B8;font-weight:700;letter-spacing:0.1em;">LAYANAN TERKAIT * (BISA PILIH LEBIH DARI 1)</span>
+          <span style="color:var(--orange);font-weight:700;">2 dipilih</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:1.5mm;font-size:6.2pt;margin-bottom:2mm;">
+          <span style="background:rgba(255,90,31,0.2);border:1px solid var(--orange);color:#FFF;padding:1mm 2.5mm;border-radius:99px;">General Service</span>
+          <span style="background:rgba(255,90,31,0.2);border:1px solid var(--orange);color:#FFF;padding:1mm 2.5mm;border-radius:99px;">CVT Service</span>
+          <span style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1mm 2.5mm;border-radius:99px;">Kelistrikan</span>
+          <span style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1mm 2.5mm;border-radius:99px;">Engine Repair</span>
+          <span style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1mm 2.5mm;border-radius:99px;">Brake Service</span>
+          <span style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1mm 2.5mm;border-radius:99px;">Emergency Call</span>
+          <span style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1mm 2.5mm;border-radius:99px;">BikeParts</span>
+          <span style="background:#131926;border:1px solid #28334D;color:#CBD5E1;padding:1mm 2.5mm;border-radius:99px;">Bengkel &amp; Web</span>
+        </div>
+        <div style="background:rgba(19,25,38,0.85);border:1px solid #28334D;border-radius:5px;padding:2mm 2.8mm;font-size:6pt;color:#CBD5E1;line-height:1.4;">
+          <strong style="color:#FFF;">General Service:</strong> Servis rutin ringan — tune up, ganti oli, cek busi, filter udara, rantai &amp; rem.<br>
+          <strong style="color:#FFF;">CVT Service:</strong> Perawatan transmisi matic — bersih mangkok ganda, roller, V-belt &amp; atasi gredek.
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;font-size:6.3pt;">
+        <div style="background:var(--orange);color:#FFF;padding:2.2mm;border-radius:5px;text-align:center;font-weight:700;">Kirim via WhatsApp</div>
+        <div style="background:#131926;border:1px solid #28334D;color:#FFF;padding:2.2mm;border-radius:5px;text-align:center;font-weight:700;">Kirim via Email</div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:4mm;"><strong>Gambar 8.</strong> Formulir Kritik &amp; Saran versi terbaru pada <code>feedback.html</code> dengan pilihan multi-layanan dan kotak penjelasan otomatis.</div>
+
+    <div class="grid-2" style="margin-bottom:4mm;">
+      <div class="card">
+        <h4>Fitur Unggulan Halaman</h4>
+        <ul class="clean">
+          <li><strong>Multi-select layanan:</strong> Bisa memilih lebih dari 1 layanan sekaligus (klik lagi untuk membatalkan).</li>
+          <li><strong>Info dinamis:</strong> Menjelaskan arti tiap layanan agar pengunjung awam langsung paham.</li>
+          <li><strong>Mode Anonim:</strong> Checkbox untuk mengirim masukan tanpa menampilkan nama asli.</li>
+          <li><strong>Penghitung karakter:</strong> Batas pesan hingga 1.000 karakter.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Dua Saluran Pengiriman</h4>
+        <ul class="clean">
+          <li><strong>WhatsApp Owner:</strong> Membuka chat terformat ke nomor <code>0882-3328-4263</code> berisi rating, daftar layanan, aspek, identitas, dan isi pesan.</li>
+          <li><strong>Email Resmi:</strong> Membuka aplikasi email (<code>mailto:</code>) ke <code>GasService@gmail.com</code> dengan subjek dan isi pesan yang sudah terstruktur rapi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-h">Alur Tindak Lanjut Masukan oleh Bengkel</h3>
+    <div class="grid-3">
+      <div class="card"><h4>1. Evaluasi Harian</h4><p>Setiap masukan pelanggan dibahas langsung pada briefing harian tim mekanik Semanggi.</p></div>
+      <div class="card"><h4>2. Garansi Gratis</h4><p>Keluhan dalam masa garansi (7–30 hari) ditindaklanjuti dengan pengecekan ulang tanpa biaya.</p></div>
+      <div class="card"><h4>3. Balasan Resmi</h4><p>Owner meninjau dan membalas masukan melalui Email atau WhatsApp untuk solusi cepat.</p></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 8</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 9: BAB 4 WHATSAPP & PEMBAYARAN ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 04 · Pemesanan &amp; Pembayaran</div>
+    <h2 class="chapter-title">Pemesanan via WhatsApp &amp; Pembayaran</h2>
+
+    <p class="lead">
+      Semua formulir pada website <strong>GasService.id</strong> (Booking Servis, Order BikeParts, maupun Kritik &amp; Saran) memanfaatkan <strong>WhatsApp Click-to-Chat</strong> agar pesan yang masuk ke admin/mekanik selalu rapi, lengkap, dan minim salah ketik.
+    </p>
+
+    <div class="grid-3" style="margin-bottom:4mm;">
+      <div class="card"><h4>1. Isi Formulir</h4><p>Lengkapi nama, nomor WA, tipe motor, paket/item pilihan, serta tanggal &amp; slot jam (untuk booking servis).</p></div>
+      <div class="card"><h4>2. Validasi Otomatis</h4><p>Sistem memastikan minimal 1 paket dipilih, slot jam masih tersedia, dan data wajib tidak kosong.</p></div>
+      <div class="card"><h4>3. Kirim &amp; Konfirmasi</h4><p>WhatsApp terbuka otomatis dengan pesan siap kirim ke <strong>0882-3328-4263</strong>. Tekan tombol Kirim di WhatsApp.</p></div>
+    </div>
+
+    <div class="wa-frame" style="margin-bottom:1.5mm;">
+      <div class="wa-header">
+        <div>GasService.id · Bengkel Resmi</div>
+        <span>+62 882-3328-4263</span>
+      </div>
+      <div class="wa-body">
+        <div class="wa-bubble">
+          Halo GasService.id! 🛵<br><br>
+          Saya ingin booking paket servis motor dengan jadwal terkonfirmasi:<br>
+          - <strong>Nama Pemesan</strong>: Raka Pratama<br>
+          - <strong>No. WhatsApp</strong>: 0812-3456-7890<br>
+          - <strong>Tipe Motor</strong>: Honda Vario 160<br>
+          - <strong>Tanggal Servis</strong>: 2026-12-23<br>
+          - <strong>Jam Servis</strong>: 10:30 - 11:30 WIB (Slot Terpilih - Bebas Tabrakan)<br><br>
+          📦 <strong>Paket Servis yang Dipilih (2 Layanan)</strong>:<br>
+          &nbsp;&nbsp;1. <strong>General Service &amp; Tune Up</strong> (Rp 50.000 - Rp 85.000)<br>
+          &nbsp;&nbsp;2. <strong>CVT Service (Bebas Gredek)</strong> (Rp 40.000 - Rp 60.000)<br><br>
+          💰 <strong>Estimasi Total Biaya Jasa</strong>: Rp 90.000 - Rp 145.000<br>
+          ⏱️ <strong>Estimasi Waktu Pengerjaan</strong>: ~1 Jam 25 Menit<br>
+          📝 <strong>Keluhan / Catatan Tambahan</strong>: Tarikan awal gredek.<br><br>
+          Mohon konfirmasi jadwal dan slot antreannya. Terima kasih!
+          <div class="wa-time">09:42 ✓✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="margin-bottom:5mm;"><strong>Gambar 9.</strong> Contoh pesan WhatsApp yang dihasilkan otomatis dari formulir Booking Servis pada <code>index.html</code> dan <code>services.html</code>.</div>
+
+    <h3 class="section-h">Metode Pembayaran di Bengkel</h3>
+    <div class="grid-2" style="margin-bottom:3mm;">
+      <div class="card dark">
+        <h4>QRIS / Transfer / Tunai</h4>
+        <p>Pembayaran dilakukan langsung di bengkel setelah pengerjaan selesai atau setelah konfirmasi total tagihan (jasa + suku cadang bila ada) bersama mekanik melalui WhatsApp.</p>
+      </div>
+      <div class="card">
+        <h4>Yang Perlu Diperhatikan Pelanggan</h4>
+        <ul class="clean" style="margin-top:1mm;">
+          <li>Harga layanan di website adalah <strong>estimasi ongkos jasa</strong>.</li>
+          <li>Harga penggantian sparepart dikonfirmasi terlebih dahulu sebelum pembongkaran (SOP langkah 2).</li>
+          <li>Simpan bukti transfer/QRIS saat membayar non-tunai.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Batasan sistem pembayaran.</strong> Website GasService.id belum memproses pembayaran online (payment gateway) maupun verifikasi otomatis. Seluruh konfirmasi stok, ongkos pasang, dan total pembayaran dilakukan secara transparan melalui chat WhatsApp atau langsung di lokasi bengkel.
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 9</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 10: BAB 5 KATALOG ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 05 · Katalog &amp; Harga</div>
+    <h2 class="chapter-title">Katalog Layanan &amp; Suku Cadang BikeParts</h2>
+
+    <h3 class="section-h" style="margin-top:0;">5.1 Daftar 6 Paket Layanan Servis (<code>services.html</code>)</h3>
+    <table style="margin-bottom:4mm;">
+      <thead>
+        <tr><th style="width:24%">Nama Paket</th><th>Cakupan Pekerjaan Utama</th><th style="width:20%">Estimasi Jasa</th><th style="width:16%">Durasi / Garansi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>General Service &amp; Tune Up</strong></td><td>Bersih throttle body/karburator, cek busi, filter udara, setel rem, rantai, ban &amp; kelistrikan dasar.</td><td>Rp 50.000 – Rp 85.000</td><td>~45 Menit / 7 Hari</td></tr>
+        <tr><td><strong>CVT Service Matic</strong></td><td>Bongkar &amp; cuci CVT, amplas kampas &amp; mangkok, cek roller/V-belt/slider, lumasi grease high-temp.</td><td>Rp 40.000 – Rp 60.000</td><td>~40 Menit / 14 Hari</td></tr>
+        <tr><td><strong>Electrical System Service</strong></td><td>Uji pengisian spul/kiprok, cek kebocoran arus, perbaikan starter/bendik, instalasi Bi-LED/LED.</td><td>Rp 50.000 – Rp 150.000</td><td>~90 Menit / 14 Hari</td></tr>
+        <tr><td><strong>Engine Repair (Overhaul)</strong></td><td>Korter blok silinder, ganti piston/ring, skir &amp; seal klep, rantai keteng, bersih kerak &amp; paking set.</td><td>Rp 500.000 – Rp 1.000.000</td><td>1–2 Hari / 30 Hari</td></tr>
+        <tr><td><strong>Brake System Service</strong></td><td>Kuras minyak rem DOT 3/4, bleeding angin palsu, bersihkan kaliper &amp; pin, ganti kampas rem.</td><td>Rp 25.000 – Rp 50.000</td><td>~30 Menit / 7 Hari</td></tr>
+        <tr><td><strong>Emergency Call &amp; Jemput</strong></td><td>Jumper aki drop, darurat V-belt putus di jalan, &amp; penjemputan motor ke bengkel Semanggi.</td><td>Ref. Rp 35.000 – Rp 75.000</td><td>~30 Menit / Cepat</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-h">5.2 Katalog 8 Suku Cadang BikeParts (<code>bikeparts.html</code>)</h3>
+    <table>
+      <thead>
+        <tr><th style="width:9%">Foto</th><th style="width:27%">Nama Produk</th><th style="width:17%">Kategori</th><th>Spesifikasi &amp; Kecocokan</th><th style="width:14%">Harga</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><img class="prod-thumb" src="assets/img/oli-motul.jpg" alt="Motul 5100"></td><td><strong>Motul 5100 4T 10W-40 (1L)</strong></td><td>Oli &amp; Pelumas</td><td>Teknologi Ester, suhu stabil; Bebek, Sport, Matic 150cc+.</td><td><strong>Rp 135.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/roller-cvt.jpg" alt="Roller CVT"></td><td><strong>Roller CVT Teflon TDR (6 Pcs)</strong></td><td>Komponen CVT</td><td>Teflon tahan panas; ukuran 9g, 10g, 11g, 12g, 13g.</td><td><strong>Rp 95.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/vbelt-cvt.jpg" alt="V-Belt CVT"></td><td><strong>V-Belt Drive Belt High-Grip</strong></td><td>Komponen CVT</td><td>Karet EPDM OEM; Beat, Vario, NMAX, Scoopy, PCX.</td><td><strong>Rp 120.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/aki-motor.svg" alt="Aki Motor"></td><td><strong>Aki Kering GS Astra GTZ5S</strong></td><td>Kelistrikan &amp; Aki</td><td>Maintenance free 12V 3.5Ah, garansi resmi 6 bulan.</td><td><strong>Rp 235.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/kampas-rem.jpg" alt="Kampas Rem"></td><td><strong>Kampas Rem Daytona Superstock</strong></td><td>Pengereman</td><td>Non-asbestos tidak berdecit; depan &amp; belakang.</td><td><strong>Rp 55.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/busi-iridium.jpg" alt="Busi Iridium"></td><td><strong>Busi NGK Laser Iridium</strong></td><td>Busi &amp; Pengapian</td><td>Elektroda jarum 0.6mm Original Japan, BBM efisien.</td><td><strong>Rp 115.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/oli-gardan.svg" alt="Oli Gardan"></td><td><strong>Oli Gardan Scooter 80W-90</strong></td><td>Oli &amp; Pelumas</td><td>120ml; pelumas rasio gear matic tiap 2× ganti oli.</td><td><strong>Rp 25.000</strong></td></tr>
+        <tr><td><img class="prod-thumb" src="assets/img/grease-cvt.jpg" alt="Grease CVT"></td><td><strong>Grease / Gemuk CVT High-Temp</strong></td><td>Komponen CVT</td><td>Lithium complex anti meleleh (Primary &amp; Secondary).</td><td><strong>Rp 20.000</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="caption"><strong>Gambar 10.</strong> Foto asli 8 produk suku cadang dari folder <code>assets/img/</code>. Harga layanan belum termasuk suku cadang bila ada penggantian komponen.</div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 10</div>
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 11: BAB 6 PENGELOLA, FAQ & REFERENSI ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div class="brand">Gas<span>Service.id</span></div>
+    <div class="meta">Manual Book GasService.id · Your Motorcycle, Our Passion!</div>
+  </div>
+  <div class="page-body">
+    <div class="eyebrow">Bab 06 · Pengelola &amp; Bantuan</div>
+    <h2 class="chapter-title">Panduan Pengelola, FAQ, &amp; Referensi</h2>
+
+    <h3 class="section-h" style="margin-top:0;">6.1 Pengaturan Konten oleh Pengelola</h3>
+    <table style="margin-bottom:3.5mm;">
+      <thead>
+        <tr><th style="width:28%">Yang Ingin Diubah</th><th style="width:26%">Berkas</th><th>Cara Pengelolaan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Reset Slot Jam Penuh</strong></td><td>Modal Booking (Browser)</td><td>Klik tautan <strong>Reset Slot (Owner)</strong> di bawah daftar jam untuk menghapus <code>haibikers_booked_slots</code>.</td></tr>
+        <tr><td><strong>Harga / Paket Servis</strong></td><td><code>index.html</code>, <code>services.html</code></td><td>Edit objek <code>SERVICES_DATA</code> (dan <code>TIME_SLOTS</code> bila jam operasional berubah).</td></tr>
+        <tr><td><strong>Katalog BikeParts</strong></td><td><code>bikeparts.html</code>, <code>assets/img/</code></td><td>Perbarui kartu produk, harga di fungsi <code>addToCart</code>, serta file gambar terkait.</td></tr>
+        <tr><td><strong>Video Hero Background</strong></td><td><code>assets/video/hero.mp4</code></td><td>Timpa dengan video MP4 landscape baru bernama sama (tanpa suara, disarankan &lt; 5 MB).</td></tr>
+        <tr><td><strong>Logo &amp; Foto Proyek</strong></td><td><code>assets/img/logo.jpg</code>, <code>project-*.jpg</code></td><td>Ganti file gambar dengan nama yang sama lalu push ke GitHub untuk deploy otomatis di Vercel.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-h">6.2 Tips Perawatan Berkala &amp; FAQ</h3>
+    <div class="grid-3" style="margin-bottom:3mm;">
+      <div class="card"><h4>Tiap 2.000–3.000 KM</h4><p>General Service &amp; ganti oli mesin, bersihkan filter udara, cek busi.</p></div>
+      <div class="card"><h4>Tiap 2× Ganti Oli</h4><p>Ganti Oli Gardan (120ml) motor matic dan cek kampas rem/DOT 4.</p></div>
+      <div class="card"><h4>Tiap 8.000–10.000 KM</h4><p>Servis CVT menyeluruh: bersihkan kopling, cek roller &amp; V-belt.</p></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:3.5mm; font-size:7.4pt;">
+      <div>
+        <p style="margin-bottom:2mm;"><strong>Bisakah pesan &gt; 1 paket servis sekaligus?</strong><br><span style="color:var(--muted);">Bisa. Klik <code>+ Paket</code> di beberapa kartu layanan; estimasi biaya &amp; durasi dihitung otomatis.</span></p>
+        <p><strong>Mengapa tombol WhatsApp tidak terbuka?</strong><br><span style="color:var(--muted);">Pastikan pop-up browser diizinkan dan WhatsApp (aplikasi atau Web) aktif di perangkat.</span></p>
+      </div>
+      <div>
+        <p style="margin-bottom:2mm;"><strong>Apakah harga jasa sudah termasuk sparepart?</strong><br><span style="color:var(--muted);">Belum. Biaya sparepart dikonfirmasi terbuka sebelum pembongkaran (SOP langkah 2).</span></p>
+        <p><strong>Bisakah kritik/saran lebih dari 1 layanan?</strong><br><span style="color:var(--muted);">Bisa. Pada <code>feedback.html</code> cukup klik beberapa pil layanan sekaligus sebelum mengirim.</span></p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:3.5mm;">
+      <div class="card">
+        <h4>Batasan Sistem</h4>
+        <ul class="clean">
+          <li>Belum memiliki server/database; slot tersimpan di browser lokal perangkat.</li>
+          <li>Belum ada payment gateway atau verifikasi pembayaran otomatis.</li>
+          <li>Stok sparepart dikonfirmasi manual via WhatsApp.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Pengembangan Lanjutan</h4>
+        <ul class="clean">
+          <li>Integrasi database terpusat untuk sinkronisasi slot antar perangkat.</li>
+          <li>Dashboard admin untuk kelola antrean, stok, dan riwayat servis.</li>
+          <li>Integrasi pembayaran QRIS dinamis otomatis.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="section-h">6.3 Referensi &amp; Tautan Resmi Proyek</h3>
+    <div class="grid-2" style="margin-bottom:2.5mm;">
+      <div class="card"><h4>1 · GitHub Repository</h4><p><code>github.com/rafaelbenitez110723-glitch/rafaelvin.gt.tc</code></p></div>
+      <div class="card"><h4>2 · Vercel Deployment</h4><p><code>https://rafaelvingttc.vercel.app/</code></p></div>
+      <div class="card"><h4>3 · Domain Website</h4><p><code>rafaelvin.gt.tc</code></p></div>
+      <div class="card"><h4>4 · Manual Book PDF</h4><p><a href="https://drive.google.com/drive/folders/17JacIFdpoDZAeBUThy9zbdU98ga8j7Ws" style="color:var(--dark);text-decoration:none;"><code>drive.google.com/drive/folders/17JacIFdpoDZAeBUThy9zbdU98ga8j7Ws</code></a></p></div>
+    </div>
+
+    <div class="callout">
+      <strong>Saluran Komunikasi Resmi:</strong> Seluruh konsultasi, booking servis, pesanan suku cadang, dan tindak lanjut masukan pelanggan dilayani langsung melalui <strong>WhatsApp (0882-3328-4263)</strong> dan <strong>Email (GasService@gmail.com)</strong>.
+    </div>
+  </div>
+  <div class="page-footer">
+    <div>© 2026 GasService.id · Semanggi, Surakarta · Rafael Vincent Neonane</div>
+    <div>Halaman 11</div>
+  </div>
+</section>
+
+</body>
+</html>

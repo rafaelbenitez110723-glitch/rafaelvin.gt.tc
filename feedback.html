@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kritik & Saran – Suara Pelanggan Hai,Bikers | GasService.id</title>
+    <title>Kritik & Saran – Suara Pelanggan GasService.id | Hai, Bikers</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -67,14 +68,14 @@
             <div class="flex items-center justify-between h-20">
 
                 <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-darkOrange to-brand-orange flex items-center justify-center text-white shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-motorcycle text-xl"></i>
+                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-brand-orange/40 bg-brand-dark shadow-lg shadow-brand-orange/25 group-hover:scale-105 group-hover:border-brand-orange transition-all shrink-0">
+                        <img src="assets/img/logo.jpg" alt="Logo GasService.id" class="w-full h-full object-cover scale-125">
                     </div>
                     <div>
                         <span class="text-2xl font-extrabold tracking-tight text-white group-hover:text-brand-orange transition-colors">
-                            Hai,<span class="text-brand-orange">Bikers</span>
+                            Gas<span class="text-brand-orange">Service.id</span>
                         </span>
-                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">GasService.id</span>
+                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">Hai, Bikers!</span>
                     </div>
                 </a>
 
@@ -136,282 +137,251 @@
     </header>
 
     <!-- ============================================== -->
-    <!-- 2. HERO BANNER                                -->
     <!-- ============================================== -->
-    <section class="py-12 md:py-16 bg-gradient-to-b from-brand-surface/70 via-brand-dark to-brand-dark border-b border-brand-border/50 relative overflow-hidden">
-        <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-96 h-96 bg-brand-orange/10 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative space-y-4">
-
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-xs font-semibold">
-                <i class="fa-solid fa-comment-dots text-xs"></i>
-                SUARA BIKERS · EVALUASI &amp; PENINGKATAN KUALITAS BENGKEL
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
-                Formulir <span class="text-brand-orange">Kritik &amp; Saran</span>
+    <!-- 2. HERO BANNER (RINGKAS & BERSIH)             -->
+    <!-- ============================================== -->
+    <section class="pt-12 pb-8 bg-gradient-to-b from-brand-surface/60 to-brand-dark border-b border-brand-border/50 relative overflow-hidden">
+        <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-80 h-80 bg-brand-orange/10 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative space-y-3">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-[11px] font-semibold tracking-wide">
+                <i class="fa-solid fa-comment-dots"></i>
+                SUARA BIKERS
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Kritik &amp; <span class="text-brand-orange">Saran</span>
             </h1>
-
-            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                Sampaikan kritik, saran, maupun masukan Anda untuk setiap layanan servis atau fasilitas bengkel Hai,Bikers. Masukan Anda dapat langsung dikirim ke Email maupun WhatsApp resmi kami.
+            <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                Masukan Anda membantu GasService.id terus meningkatkan kualitas servis dan pelayanan bengkel.
             </p>
-
-            <!-- Direct Contact Strip -->
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
-                <a href="mailto:GasService@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-card border border-brand-border text-slate-200 hover:border-brand-orange transition-colors">
-                    <i class="fa-regular fa-envelope text-brand-orange"></i>
-                    <span>Email: <strong class="text-white">GasService@gmail.com</strong></span>
-                </a>
-                <a href="https://wa.me/6288233284263" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>WhatsApp: <strong>0882-3328-4263</strong></span>
-                </a>
-            </div>
         </div>
     </section>
 
     <!-- ============================================== -->
-    <!-- 3. FORM KRITIK & SARAN DIPERBESAR             -->
+    <!-- 3. FORM KRITIK & SARAN (RAPI & TERSTRUKTUR)   -->
     <!-- ============================================== -->
-    <main class="py-12 md:py-16 bg-brand-dark flex-grow">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <main class="py-10 md:py-14 bg-brand-dark flex-grow">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
 
-            <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-72 h-72 bg-brand-orange/5 blur-[100px] rounded-full pointer-events-none"></div>
-
-                <div class="relative space-y-2 mb-8 pb-6 border-b border-brand-border/70">
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Form Masukan Pelanggan</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Bantu Kami Menjadi Bengkel yang Lebih Baik</h2>
-                    <p class="text-sm text-slate-400">Pilih jenis layanan servis yang ingin Anda nilai agar tim mekanik dan owner dapat langsung menindaklanjuti secara tepat sasaran.</p>
+            <!-- Confirmation Banner (shown after submit) -->
+            <div id="submitSuccessBanner" class="hidden bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-5 space-y-3">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">Masukan Siap Dikirim!</h3>
+                            <p id="successSummaryText" class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="document.getElementById('submitSuccessBanner').classList.add('hidden')" class="text-slate-400 hover:text-white" aria-label="Tutup">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
-
-                <!-- Confirmation Banner (shown after submit) -->
-                <div id="submitSuccessBanner" class="hidden mb-8 bg-emerald-500/10 border border-emerald-500/40 rounded-2xl p-6 space-y-3">
-                    <div class="flex items-start justify-between gap-4">
-                        <div class="flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
-                                <i class="fa-solid fa-circle-check"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-base sm:text-lg font-bold text-white">Terima Kasih! Kritik &amp; Saran Anda Telah Disiapkan</h3>
-                                <p id="successSummaryText" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed"></p>
-                            </div>
-                        </div>
-                        <button type="button" onclick="document.getElementById('submitSuccessBanner').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
-                    <div class="flex flex-wrap gap-3 pt-1">
-                        <button type="button" onclick="openLastWhatsApp()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
-                            <i class="fa-brands fa-whatsapp text-base"></i> Kirim Sekarang via WhatsApp
-                        </button>
-                        <button type="button" onclick="openLastEmail()" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
-                            <i class="fa-regular fa-envelope text-base"></i> Kirim Sekarang via Email
-                        </button>
-                    </div>
+                <div class="flex flex-wrap gap-2.5 pl-12">
+                    <button type="button" onclick="openLastWhatsApp()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i> Kirim WhatsApp
+                    </button>
+                    <button type="button" onclick="openLastEmail()" class="px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white text-xs font-bold flex items-center gap-2 transition-colors">
+                        <i class="fa-regular fa-envelope"></i> Kirim Email
+                    </button>
                 </div>
+            </div>
 
-                <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)" class="space-y-7 relative">
+            <!-- Main Form Card -->
+            <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)" class="space-y-6">
 
-                    <!-- 1. RATING BINTANG -->
-                    <div>
-                        <label class="block text-sm font-bold text-white mb-2.5">1. Penilaian Keseluruhan Pelayanan *</label>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-brand-surface border border-brand-border rounded-2xl px-5 py-4">
-                            <div id="starPicker" class="flex items-center gap-3">
-                                <button type="button" onclick="setRating(1)" class="star-btn text-2xl sm:text-3xl text-amber-400 transition-transform hover:scale-110" aria-label="1 Bintang"><i class="fa-solid fa-star"></i></button>
-                                <button type="button" onclick="setRating(2)" class="star-btn text-2xl sm:text-3xl text-amber-400 transition-transform hover:scale-110" aria-label="2 Bintang"><i class="fa-solid fa-star"></i></button>
-                                <button type="button" onclick="setRating(3)" class="star-btn text-2xl sm:text-3xl text-amber-400 transition-transform hover:scale-110" aria-label="3 Bintang"><i class="fa-solid fa-star"></i></button>
-                                <button type="button" onclick="setRating(4)" class="star-btn text-2xl sm:text-3xl text-amber-400 transition-transform hover:scale-110" aria-label="4 Bintang"><i class="fa-solid fa-star"></i></button>
-                                <button type="button" onclick="setRating(5)" class="star-btn text-2xl sm:text-3xl text-amber-400 transition-transform hover:scale-110" aria-label="5 Bintang"><i class="fa-solid fa-star"></i></button>
+                    <!-- Baris 1: Rating & Jenis Masukan -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pb-6 border-b border-brand-border/60">
+                        <!-- Rating -->
+                        <div class="md:col-span-5 space-y-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Penilaian *</label>
+                            <div class="bg-brand-surface border border-brand-border rounded-xl px-4 py-3 flex items-center justify-between gap-2">
+                                <div id="starPicker" class="flex items-center gap-1.5">
+                                    <button type="button" onclick="setRating(1)" class="star-btn text-xl text-amber-400 hover:scale-110 transition-transform" aria-label="1 Bintang"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(2)" class="star-btn text-xl text-amber-400 hover:scale-110 transition-transform" aria-label="2 Bintang"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(3)" class="star-btn text-xl text-amber-400 hover:scale-110 transition-transform" aria-label="3 Bintang"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(4)" class="star-btn text-xl text-amber-400 hover:scale-110 transition-transform" aria-label="4 Bintang"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(5)" class="star-btn text-xl text-amber-400 hover:scale-110 transition-transform" aria-label="5 Bintang"><i class="fa-solid fa-star"></i></button>
+                                </div>
                             </div>
-                            <span id="ratingLabel" class="text-sm font-bold text-amber-400">5/5 · Sangat Puas</span>
+                            <span id="ratingLabel" class="block text-xs font-semibold text-amber-400">5/5 · Sangat Puas</span>
+                        </div>
+
+                        <!-- Jenis Masukan -->
+                        <div class="md:col-span-7 space-y-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Jenis Masukan *</label>
+                            <div class="grid grid-cols-2 gap-2" id="typeSelector">
+                                <button type="button" onclick="selectFeedbackType('Saran')" data-type="Saran" class="type-pill active px-3 py-2.5 rounded-xl border border-brand-orange bg-brand-orange/20 text-brand-orange text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                                    <i class="fa-regular fa-lightbulb"></i> Saran
+                                </button>
+                                <button type="button" onclick="selectFeedbackType('Kritik')" data-type="Kritik" class="type-pill px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                    <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Kritik
+                                </button>
+                                <button type="button" onclick="selectFeedbackType('Apresiasi')" data-type="Apresiasi" class="type-pill px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                    <i class="fa-solid fa-thumbs-up text-emerald-400"></i> Pujian
+                                </button>
+                                <button type="button" onclick="selectFeedbackType('Request Part')" data-type="Request Part" class="type-pill px-3 py-2.5 rounded-xl border border-brand-border bg-brand-surface text-slate-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                    <i class="fa-solid fa-box-open text-sky-400"></i> Request Part
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 2. JENIS MASUKAN -->
-                    <div>
-                        <label class="block text-sm font-bold text-white mb-2.5">2. Jenis Masukan *</label>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="typeSelector">
-                            <button type="button" onclick="selectFeedbackType('Saran')" data-type="Saran" class="type-pill active px-4 py-3 rounded-xl border border-brand-orange bg-brand-orange/20 text-brand-orange text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-regular fa-lightbulb"></i> Saran
+                    <!-- Baris 2: Layanan Terkait (Compact Chips) -->
+                    <div class="space-y-3 pb-6 border-b border-brand-border/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Layanan Terkait * <span class="normal-case font-normal text-slate-500">(bisa pilih lebih dari 1)</span></label>
+                            <span id="selectedServiceCount" class="text-[11px] font-semibold text-brand-orange">1 dipilih</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="serviceTargetGrid">
+                            <button type="button" onclick="selectServiceTarget('General Service & Tune Up')" data-service="General Service & Tune Up" class="svc-pill active px-3.5 py-2 rounded-full border border-brand-orange bg-brand-orange/20 text-white text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5 text-brand-orange"><i class="fa-solid fa-gauge-high text-[11px]"></i> General Service</div>
                             </button>
-                            <button type="button" onclick="selectFeedbackType('Kritik')" data-type="Kritik" class="type-pill px-4 py-3 rounded-xl border border-brand-border bg-brand-surface text-slate-300 hover:text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Kritik / Keluhan
+                            <button type="button" onclick="selectServiceTarget('CVT Service (Bebas Gredek)')" data-service="CVT Service (Bebas Gredek)" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-arrows-spin text-[11px]"></i> CVT Service</div>
                             </button>
-                            <button type="button" onclick="selectFeedbackType('Apresiasi')" data-type="Apresiasi" class="type-pill px-4 py-3 rounded-xl border border-brand-border bg-brand-surface text-slate-300 hover:text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-solid fa-thumbs-up text-emerald-400"></i> Pujian / Ulasan
+                            <button type="button" onclick="selectServiceTarget('Electrical System Service')" data-service="Electrical System Service" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-bolt text-[11px]"></i> Kelistrikan</div>
                             </button>
-                            <button type="button" onclick="selectFeedbackType('Request Part')" data-type="Request Part" class="type-pill px-4 py-3 rounded-xl border border-brand-border bg-brand-surface text-slate-300 hover:text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-solid fa-box-open text-sky-400"></i> Request Part
+                            <button type="button" onclick="selectServiceTarget('Engine Repair (Turun Mesin)')" data-service="Engine Repair (Turun Mesin)" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-gear text-[11px]"></i> Engine Repair</div>
+                            </button>
+                            <button type="button" onclick="selectServiceTarget('Brake System Service')" data-service="Brake System Service" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-[11px]"></i> Brake Service</div>
+                            </button>
+                            <button type="button" onclick="selectServiceTarget('Emergency Call & Jemput Motor')" data-service="Emergency Call & Jemput Motor" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-truck-pickup text-[11px]"></i> Emergency Call</div>
+                            </button>
+                            <button type="button" onclick="selectServiceTarget('BikeParts & Suku Cadang')" data-service="BikeParts & Suku Cadang" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-gears text-[11px]"></i> BikeParts</div>
+                            </button>
+                            <button type="button" onclick="selectServiceTarget('Fasilitas, Antrean & Website')" data-service="Fasilitas, Antrean & Website" class="svc-pill px-3.5 py-2 rounded-full border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-xs font-medium inline-flex items-center gap-1.5 transition-all">
+                                <div class="inline-flex items-center gap-1.5"><i class="fa-solid fa-store text-[11px]"></i> Bengkel &amp; Web</div>
                             </button>
                         </div>
-                    </div>
-
-                    <!-- 3. PILIHAN SERVIS YANG DIKRITIK / DIBERI SARAN -->
-                    <div>
-                        <label class="block text-sm font-bold text-white mb-1">3. Layanan Servis yang Dikritik / Diberi Saran *</label>
-                        <p class="text-xs text-slate-400 mb-3">Pilih paket servis atau layanan spesifik yang menjadi fokus masukan Anda:</p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3" id="serviceTargetGrid">
-                            <button type="button" onclick="selectServiceTarget('General Service & Tune Up')" data-service="General Service & Tune Up" class="svc-pill active p-3 rounded-xl border border-brand-orange bg-brand-orange/20 text-white text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs text-brand-orange">
-                                    <i class="fa-solid fa-gauge-high"></i> General Service
-                                </div>
-                                <span class="block text-[11px] text-slate-300 mt-0.5">Tune up, oli, busi, filter</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('CVT Service (Bebas Gredek)')" data-service="CVT Service (Bebas Gredek)" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-arrows-spin text-brand-orange"></i> CVT Service
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Roller, V-Belt, gredek matic</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('Electrical System Service')" data-service="Electrical System Service" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-bolt text-yellow-400"></i> Kelistrikan
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Starter, spul, kiprok, Bi-LED</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('Engine Repair (Turun Mesin)')" data-service="Engine Repair (Turun Mesin)" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-gear text-red-400"></i> Engine Repair
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Overhaul, klep, piston</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('Brake System Service')" data-service="Brake System Service" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-shield-halved text-emerald-400"></i> Brake Service
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Kampas rem, kaliper, DOT 4</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('Emergency Call & Jemput Motor')" data-service="Emergency Call & Jemput Motor" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-truck-pickup text-brand-orange"></i> Emergency Call
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Jumper aki &amp; jemput motor</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('BikeParts & Suku Cadang')" data-service="BikeParts & Suku Cadang" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-gears text-sky-400"></i> BikeParts
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Oli, sparepart &amp; pemasangan</span>
-                            </button>
-
-                            <button type="button" onclick="selectServiceTarget('Fasilitas, Antrean & Website')" data-service="Fasilitas, Antrean & Website" class="svc-pill p-3 rounded-xl border border-brand-border bg-brand-surface hover:border-slate-500 text-slate-200 text-left transition-all">
-                                <div class="flex items-center gap-2 font-bold text-xs">
-                                    <i class="fa-solid fa-store text-purple-400"></i> Bengkel &amp; Web
-                                </div>
-                                <span class="block text-[11px] text-slate-400 mt-0.5">Ruang tunggu, booking, web</span>
-                            </button>
+                        <div id="serviceDescHint" class="text-xs text-slate-400 bg-brand-surface/60 border border-brand-border/60 rounded-xl px-3.5 py-2.5 flex items-start gap-2">
+                            <i class="fa-solid fa-circle-info text-brand-orange shrink-0 mt-0.5"></i>
+                            <div id="serviceDescList" class="space-y-1">
+                                <p><strong class="text-slate-200">General Service:</strong> Servis rutin ringan — tune up, ganti oli, cek busi, filter udara, rantai &amp; rem.</p>
+                            </div>
                         </div>
 
-                        <!-- Sub-Aspek dari Servis Terpilih -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                             <div>
-                                <label for="fbAspect" class="block text-xs font-semibold text-slate-300 mb-1.5">Aspek Penilaian *</label>
-                                <select id="fbAspect" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-orange">
-                                    <option value="Hasil Pengerjaan & Kinerja Mekanik">Hasil Pengerjaan &amp; Kinerja Mekanik</option>
-                                    <option value="Estimasi Biaya & Transparansi Harga">Estimasi Biaya &amp; Transparansi Harga</option>
-                                    <option value="Ketepatan Waktu & Slot Jam Mekanik">Ketepatan Waktu &amp; Slot Jam Mekanik</option>
-                                    <option value="Komunikasi, Edukasi & Keramahan Mekanik">Komunikasi, Edukasi &amp; Keramahan Mekanik</option>
-                                    <option value="Ketersediaan & Keaslian Sparepart">Ketersediaan &amp; Keaslian Sparepart</option>
-                                    <option value="Kebersihan & Fasilitas Ruang Tunggu">Kebersihan &amp; Fasilitas Ruang Tunggu</option>
+                                <label for="fbAspect" class="block text-xs font-medium text-slate-300 mb-1.5">Aspek Penilaian *</label>
+                                <select id="fbAspect" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-orange">
+                                    <option value="Hasil Pengerjaan & Kinerja Mekanik">Hasil Pengerjaan &amp; Mekanik</option>
+                                    <option value="Estimasi Biaya & Transparansi Harga">Estimasi Biaya &amp; Harga</option>
+                                    <option value="Ketepatan Waktu & Slot Jam Mekanik">Ketepatan Waktu &amp; Antrean</option>
+                                    <option value="Komunikasi, Edukasi & Keramahan Mekanik">Komunikasi &amp; Keramahan</option>
+                                    <option value="Ketersediaan & Keaslian Sparepart">Ketersediaan Sparepart</option>
+                                    <option value="Kebersihan & Fasilitas Ruang Tunggu">Fasilitas Ruang Tunggu</option>
                                 </select>
                             </div>
                             <div>
-                                <label for="fbServiceDetail" class="block text-xs font-semibold text-slate-300 mb-1.5">Detail Keluhan / Bagian Servis (Opsional)</label>
-                                <input type="text" id="fbServiceDetail" placeholder="Misal: Setel rem belakang / Bongkar CVT pagi" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                                <label for="fbServiceDetail" class="block text-xs font-medium text-slate-300 mb-1.5">Detail Bagian (Opsional)</label>
+                                <input type="text" id="fbServiceDetail" placeholder="Misal: Setel rem belakang" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
                             </div>
                         </div>
                     </div>
 
-                    <!-- 4. IDENTITAS, EMAIL & KONTAK -->
-                    <div>
-                        <label class="block text-sm font-bold text-white mb-3">4. Identitas &amp; Kontak Anda</label>
+                    <!-- Baris 3: Identitas & Kontak -->
+                    <div class="space-y-3 pb-6 border-b border-brand-border/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Identitas &amp; Kontak</label>
+                            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                                <input type="checkbox" id="fbAnon" onchange="toggleAnonName()" class="rounded bg-brand-surface border-brand-border text-brand-orange focus:ring-0">
+                                Kirim sebagai Anonim
+                            </label>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <label for="fbName" class="block text-xs font-semibold text-slate-300">Nama Lengkap *</label>
-                                    <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
-                                        <input type="checkbox" id="fbAnon" onchange="toggleAnonName()" class="rounded bg-brand-surface border-brand-border text-brand-orange focus:ring-0">
-                                        Kirim sebagai Anonim
-                                    </label>
-                                </div>
-                                <input type="text" id="fbName" required placeholder="Contoh: Raka Pratama" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                                <label for="fbName" class="block text-xs font-medium text-slate-300 mb-1.5">Nama Lengkap *</label>
+                                <input type="text" id="fbName" required placeholder="Contoh: Raka Pratama" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
                             </div>
-
                             <div>
-                                <label for="fbEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Alamat Email *</label>
-                                <input type="email" id="fbEmail" required placeholder="contoh@gmail.com" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                                <label for="fbEmail" class="block text-xs font-medium text-slate-300 mb-1.5">Alamat Email *</label>
+                                <input type="email" id="fbEmail" required placeholder="contoh@gmail.com" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
                             </div>
-
                             <div>
-                                <label for="fbPhone" class="block text-xs font-semibold text-slate-300 mb-1.5">Nomor WhatsApp (Opsional)</label>
-                                <input type="tel" id="fbPhone" placeholder="08xxxxxxxxxx" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                                <label for="fbPhone" class="block text-xs font-medium text-slate-300 mb-1.5">No. WhatsApp (Opsional)</label>
+                                <input type="tel" id="fbPhone" placeholder="08xxxxxxxxxx" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
                             </div>
-
                             <div>
-                                <label for="fbBike" class="block text-xs font-semibold text-slate-300 mb-1.5">Merk &amp; Tipe Motor (Opsional)</label>
-                                <input type="text" id="fbBike" placeholder="Contoh: Vario 160 / NMAX 155 / Beat" class="w-full bg-brand-surface border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
+                                <label for="fbBike" class="block text-xs font-medium text-slate-300 mb-1.5">Merk &amp; Tipe Motor (Opsional)</label>
+                                <input type="text" id="fbBike" placeholder="Contoh: Vario 160 / NMAX 155" class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange">
                             </div>
                         </div>
                     </div>
 
-                    <!-- 5. ISI KRITIK & SARAN -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="fbMessage" class="block text-sm font-bold text-white">5. Tuliskan Kritik atau Saran Anda *</label>
-                            <span id="charCount" class="text-xs text-slate-400">0 / 1000</span>
+                    <!-- Baris 4: Pesan -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="fbMessage" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Isi Kritik / Saran *</label>
+                            <span id="charCount" class="text-[11px] text-slate-500">0 / 1000</span>
                         </div>
-                        <textarea id="fbMessage" rows="5" maxlength="1000" required oninput="updateCharCount()" placeholder="Ceritakan pengalaman servis Anda, bagian yang perlu diperbaiki, atau saran agar layanan Hai,Bikers semakin memuaskan..." class="w-full bg-brand-surface border border-brand-border rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange leading-relaxed"></textarea>
+                        <textarea id="fbMessage" rows="4" maxlength="1000" required oninput="updateCharCount()" placeholder="Ceritakan pengalaman servis Anda atau saran untuk GasService.id..." class="w-full bg-brand-surface border border-brand-border rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-orange leading-relaxed"></textarea>
                     </div>
 
-                    <!-- TOMBOL KIRIM -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white font-bold text-sm sm:text-base shadow-xl shadow-brand-orange/25 flex items-center justify-center gap-2.5 transition-all">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                            <span>Kirim via WhatsApp Owner</span>
+                    <!-- Tombol Kirim -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-darkOrange text-white font-bold text-sm shadow-lg shadow-brand-orange/25 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Kirim via WhatsApp</span>
                         </button>
-                        <button type="button" onclick="sendFeedbackViaEmail()" class="w-full py-4 rounded-xl bg-brand-surface hover:bg-brand-border text-white border border-brand-border hover:border-brand-orange font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all">
-                            <i class="fa-regular fa-envelope text-brand-orange text-lg"></i>
-                            <span>Kirim via Email (GasService@gmail.com)</span>
+                        <button type="button" onclick="sendFeedbackViaEmail()" class="w-full py-3.5 rounded-xl bg-brand-surface hover:bg-brand-border text-white border border-brand-border hover:border-brand-orange font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-regular fa-envelope text-brand-orange text-base"></i>
+                            <span>Kirim via Email</span>
                         </button>
                     </div>
                 </form>
             </div>
 
+            <!-- Kontak Langsung Ringkas -->
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+                <a href="mailto:GasService@gmail.com" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <i class="fa-regular fa-envelope text-brand-orange"></i> GasService@gmail.com
+                </a>
+                <a href="https://wa.me/6288233284263" target="_blank" class="hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i> 0882-3328-4263
+                </a>
+            </div>
         </div>
     </main>
 
     <!-- ============================================== -->
     <!-- 4. KOMITMEN TINDAK LANJUT BENGKEL             -->
     <!-- ============================================== -->
-    <section class="py-14 bg-brand-surface/40 border-t border-b border-brand-border/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-10">
-                <span class="text-brand-orange text-xs font-bold uppercase tracking-wider">Komitmen Kami</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Bagaimana Masukan Anda Ditangani</h2>
+    <section class="py-12 bg-brand-surface/40 border-t border-b border-brand-border/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <span class="text-brand-orange text-[11px] font-bold uppercase tracking-widest">Komitmen Kami</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Alur Tindak Lanjut Masukan</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-brand-card p-6 rounded-2xl border border-brand-border space-y-2.5">
-                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-sm">1</div>
-                    <h4 class="text-base font-bold text-white">Evaluasi Harian Tim Mekanik</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Setiap kritik terkait layanan servis, antrean, atau hasil pengerjaan dibahas langsung dalam briefing harian bengkel Semanggi.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-xs shrink-0">1</div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Evaluasi Harian</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-1">Setiap masukan dibahas langsung saat briefing harian mekanik.</p>
+                    </div>
                 </div>
-                <div class="bg-brand-card p-6 rounded-2xl border border-brand-border space-y-2.5">
-                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-sm">2</div>
-                    <h4 class="text-base font-bold text-white">Tindak Lanjut Garansi Gratis</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Apabila keluhan berasal dari pengerjaan dalam masa garansi (7–30 hari), Anda berhak datang kembali untuk pengecekan ulang tanpa biaya.</p>
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-xs shrink-0">2</div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Garansi Gratis</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-1">Keluhan dalam masa garansi (7–30 hari) dicek ulang tanpa biaya.</p>
+                    </div>
                 </div>
-                <div class="bg-brand-card p-6 rounded-2xl border border-brand-border space-y-2.5">
-                    <div class="w-10 h-10 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-sm">3</div>
-                    <h4 class="text-base font-bold text-white">Balasan Resmi via Email / WA</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">Owner kami meninjau masukan yang dikirim ke <span class="text-white font-medium">GasService@gmail.com</span> maupun WhatsApp untuk solusi cepat.</p>
+                <div class="bg-brand-card p-5 rounded-2xl border border-brand-border flex items-start gap-3.5">
+                    <div class="w-8 h-8 rounded-full bg-brand-orange text-white flex items-center justify-center font-bold text-xs shrink-0">3</div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Balasan Resmi</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed mt-1">Owner meninjau dan membalas lewat Email atau WhatsApp.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -426,10 +396,10 @@
 
                 <div class="space-y-4">
                     <a href="index.html" class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center text-white">
-                            <i class="fa-solid fa-motorcycle text-lg"></i>
+                        <div class="w-10 h-10 rounded-lg overflow-hidden border border-brand-orange/40 bg-brand-dark shadow-md shadow-brand-orange/20 shrink-0">
+                            <img src="assets/img/logo.jpg" alt="Logo GasService.id" class="w-full h-full object-cover scale-125">
                         </div>
-                        <span class="text-2xl font-extrabold text-white">Hai,<span class="text-brand-orange">Bikers</span></span>
+                        <span class="text-2xl font-extrabold text-white">Gas<span class="text-brand-orange">Service.id</span></span>
                     </a>
                     <p class="text-xs leading-relaxed text-slate-400">
                         GasService.id hadir untuk membantu pengendara merawat dan menjaga performa sepeda motor. Kami menyediakan informasi seputar servis, perbaikan mesin, kelistrikan, dan kebutuhan otomotif lainnya.
@@ -491,7 +461,7 @@
             </div>
 
             <div class="pt-8 border-t border-brand-border/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <p>© 2026 Hai,Bikers / GasService.id. All rights reserved.</p>
+                <p>© 2026 GasService.id. All rights reserved.</p>
                 <p>Halaman Kritik &amp; Saran Pelanggan.</p>
             </div>
         </div>
@@ -519,7 +489,7 @@
 
         let currentRating = 5;
         let currentType = 'Saran';
-        let currentServiceTarget = 'General Service & Tune Up';
+        let selectedServices = ['General Service & Tune Up'];
         let lastWaUrl = '';
         let lastMailtoUrl = '';
 
@@ -558,11 +528,33 @@
             });
         }
 
+        const SERVICE_HINTS = {
+            'General Service & Tune Up': { title: 'General Service', desc: 'Servis rutin ringan — tune up, ganti oli, cek busi, filter udara, rantai & rem.' },
+            'CVT Service (Bebas Gredek)': { title: 'CVT Service', desc: 'Perawatan transmisi matic — bersih mangkok ganda, roller, V-belt & atasi gredek.' },
+            'Electrical System Service': { title: 'Kelistrikan', desc: 'Cek aki, starter, spul, kiprok, kabel bodi, lampu & pasang Bi-LED.' },
+            'Engine Repair (Turun Mesin)': { title: 'Engine Repair', desc: 'Perbaikan mesin berat — overhaul, skir klep, ganti piston/ring & atasi ngebul.' },
+            'Brake System Service': { title: 'Brake Service', desc: 'Ganti kampas rem, bersih kaliper, kuras minyak rem DOT 4 & cek piringan.' },
+            'Emergency Call & Jemput Motor': { title: 'Emergency Call', desc: 'Bantuan mogok di jalan, jumper aki & layanan jemput motor ke bengkel.' },
+            'BikeParts & Suku Cadang': { title: 'BikeParts', desc: 'Pembelian oli, aki, busi, kampas rem & sparepart asli beserta pemasangan.' },
+            'Fasilitas, Antrean & Website': { title: 'Bengkel & Web', desc: 'Ruang tunggu, kenyamanan bengkel, sistem antrean/booking & tampilan website.' }
+        };
+
         function selectServiceTarget(serviceName) {
-            currentServiceTarget = serviceName;
+            const idx = selectedServices.indexOf(serviceName);
+            if (idx > -1) {
+                if (selectedServices.length === 1) {
+                    // Minimal 1 layanan harus tetap terpilih
+                    return;
+                }
+                selectedServices.splice(idx, 1);
+            } else {
+                selectedServices.push(serviceName);
+            }
+
             document.querySelectorAll('.svc-pill').forEach(btn => {
                 const titleDiv = btn.querySelector('div');
-                if (btn.getAttribute('data-service') === serviceName) {
+                const isSelected = selectedServices.includes(btn.getAttribute('data-service'));
+                if (isSelected) {
                     btn.classList.add('border-brand-orange', 'bg-brand-orange/20', 'text-white');
                     btn.classList.remove('border-brand-border', 'bg-brand-surface', 'text-slate-200');
                     if (titleDiv) titleDiv.classList.add('text-brand-orange');
@@ -572,6 +564,19 @@
                     if (titleDiv) titleDiv.classList.remove('text-brand-orange');
                 }
             });
+
+            const countEl = document.getElementById('selectedServiceCount');
+            if (countEl) {
+                countEl.textContent = `${selectedServices.length} dipilih`;
+            }
+
+            const listEl = document.getElementById('serviceDescList');
+            if (listEl) {
+                listEl.innerHTML = selectedServices.map(s => {
+                    const h = SERVICE_HINTS[s];
+                    return h ? `<p><strong class="text-slate-200">${h.title}:</strong> ${h.desc}</p>` : '';
+                }).join('');
+            }
         }
 
         function toggleAnonName() {
@@ -605,10 +610,11 @@
         }
 
         function buildLinks(data) {
+            const servicesText = selectedServices.join(', ');
             const waText =
-                `Halo Owner Hai,Bikers / GasService.id!%0A%0A` +
+                `Halo Owner GasService.id!%0A%0A` +
                 `Saya menyampaikan *${encodeURIComponent(currentType)}* dari website:%0A` +
-                `*Layanan Servis Terkait*: ${encodeURIComponent(currentServiceTarget)}%0A` +
+                `*Layanan Servis Terkait (${selectedServices.length})*: ${encodeURIComponent(servicesText)}%0A` +
                 `*Aspek Penilaian*: ${encodeURIComponent(data.aspect)}%0A` +
                 `*Detail Servis*: ${encodeURIComponent(data.serviceDetail)}%0A` +
                 `*Rating*: ${currentRating}/5 Bintang%0A` +
@@ -618,12 +624,12 @@
                 `*Motor*: ${encodeURIComponent(data.bike)}%0A%0A` +
                 `*Isi Kritik / Saran*:%0A${encodeURIComponent(data.message)}%0A%0ATerima kasih!`;
 
-            const subject = `[${currentType} Hai,Bikers] ${currentServiceTarget} - ${data.name}`;
+            const subject = `[${currentType} GasService.id] ${servicesText} - ${data.name}`;
             const emailBody =
-                `Halo Tim Hai,Bikers / GasService.id,\n\n` +
+                `Halo Tim GasService.id,\n\n` +
                 `Berikut adalah kritik & saran pelanggan dari website:\n` +
                 `- Jenis Masukan : ${currentType}\n` +
-                `- Layanan Servis  : ${currentServiceTarget}\n` +
+                `- Layanan Servis  : ${servicesText}\n` +
                 `- Aspek Dinilai   : ${data.aspect}\n` +
                 `- Detail Servis   : ${data.serviceDetail}\n` +
                 `- Penilaian       : ${currentRating}/5 Bintang\n` +
@@ -641,7 +647,8 @@
         function showConfirmationBanner(data) {
             const banner = document.getElementById('submitSuccessBanner');
             const summary = document.getElementById('successSummaryText');
-            summary.textContent = `${currentType} untuk layanan "${currentServiceTarget}" (${data.aspect}) atas nama ${data.name} (${data.email}) dengan rating ${currentRating}/5 sudah siap dikirim.`;
+            const servicesText = selectedServices.join(', ');
+            summary.textContent = `${currentType} untuk layanan "${servicesText}" (${data.aspect}) atas nama ${data.name} (${data.email}) dengan rating ${currentRating}/5 sudah siap dikirim.`;
             banner.classList.remove('hidden');
             banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }

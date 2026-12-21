@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GasService.id – Mari Service Motormu | Hai, Bikers</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -72,14 +73,14 @@
                 
                 <!-- Logo Brand -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-darkOrange to-brand-orange flex items-center justify-center text-white shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-motorcycle text-xl"></i>
+                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-brand-orange/40 bg-brand-dark shadow-lg shadow-brand-orange/25 group-hover:scale-105 group-hover:border-brand-orange transition-all shrink-0">
+                        <img src="assets/img/logo.jpg" alt="Logo GasService.id" class="w-full h-full object-cover scale-125">
                     </div>
                     <div>
                         <span class="text-2xl font-extrabold tracking-tight text-white group-hover:text-brand-orange transition-colors">
-                            Hai,<span class="text-brand-orange">Bikers</span>
+                            Gas<span class="text-brand-orange">Service.id</span>
                         </span>
-                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">GasService.id</span>
+                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">Hai, Bikers!</span>
                     </div>
                 </a>
 
@@ -146,26 +147,48 @@
     <!-- ============================================== -->
     <!-- 2. HERO SECTION                               -->
     <!-- ============================================== -->
-    <section id="home" class="relative pt-12 pb-20 md:py-24 overflow-hidden bg-gradient-to-b from-brand-dark via-brand-dark to-brand-surface/30">
-        <!-- Glow Backdrop Effects -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-brand-orange/10 blur-[130px] pointer-events-none rounded-full"></div>
+    <section id="home" class="relative min-h-[82vh] md:min-h-[88vh] flex items-center py-16 md:py-24 overflow-hidden bg-brand-dark">
+        <!-- Video Background Layer -->
+        <div class="absolute inset-0 z-0">
+            <video
+                id="hero-bg-video"
+                class="w-full h-full object-cover object-center"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+            >
+                <source src="assets/video/hero.mp4" type="video/mp4">
+                Browser Anda tidak mendukung pemutaran video HTML5.
+            </video>
+            <!-- Dark Gradient Overlay agar teks tetap tajam & tengah/kanan video jelas -->
+            <div
+                class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/55 to-brand-dark/85 lg:bg-gradient-to-r lg:from-brand-dark/85 lg:via-brand-dark/45 lg:to-transparent"
+                aria-hidden="true"
+            ></div>
+        </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Subtle Orange Glow -->
+        <div class="absolute top-1/4 left-0 -translate-y-1/2 w-[500px] h-[300px] bg-brand-orange/10 blur-[130px] pointer-events-none rounded-full z-0"></div>
 
-                <!-- Left Content Column (Teks, CTA & Statistik) -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-xs sm:text-sm font-semibold tracking-wide">
+        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 lg:gap-8">
+
+                <!-- Left Content Column (Teks, CTA & Statistik - ukuran font semula) -->
+                <div class="max-w-2xl space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-orange/15 border border-brand-orange/30 backdrop-blur-sm text-brand-orange text-xs sm:text-sm font-semibold tracking-wide">
                         <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
                         BENGKEL SERVIS &amp; PERAWATAN MOTOR TERPERCAYA
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] drop-shadow-md">
                         Best Bike Repair <br>
                         <span class="text-brand-orange">&amp; Maintenance Services</span>
                     </h1>
 
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal drop-shadow">
                         Professional two-wheeler servicing, repairs, detailing performance upgrades. Trusted by riders for precision, honest diagnosis, and care.
                     </p>
 
@@ -175,58 +198,38 @@
                             <i class="fa-solid fa-calendar-check text-lg"></i>
                             <span>Book Service</span>
                         </button>
-                        <a href="services.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent hover:bg-brand-surface text-slate-200 hover:text-white font-semibold text-base border-2 border-slate-700 hover:border-brand-orange transition-all flex items-center justify-center gap-2">
+                        <a href="services.html" class="w-full sm:w-auto px-8 py-4 rounded-full bg-brand-dark/50 hover:bg-brand-surface backdrop-blur-sm text-slate-200 hover:text-white font-semibold text-base border-2 border-slate-700 hover:border-brand-orange transition-all flex items-center justify-center gap-2">
                             <span>View All Services</span>
                             <i class="fa-solid fa-arrow-right text-sm"></i>
                         </a>
                     </div>
 
                     <!-- Trust Stats Bar -->
-                    <div class="pt-6 border-t border-brand-border/60 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                    <div class="pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
                         <div>
                             <span class="block text-2xl font-extrabold text-white">500+</span>
-                            <span class="text-xs text-slate-400">Motor Ditangani</span>
+                            <span class="text-xs text-slate-300">Motor Ditangani</span>
                         </div>
                         <div>
                             <span class="block text-2xl font-extrabold text-brand-orange">4.9/5</span>
-                            <span class="text-xs text-slate-400">Rating Kepuasan</span>
+                            <span class="text-xs text-slate-300">Rating Kepuasan</span>
                         </div>
                         <div>
                             <span class="block text-2xl font-extrabold text-white">100%</span>
-                            <span class="text-xs text-slate-400">Sparepart Asli</span>
+                            <span class="text-xs text-slate-300">Sparepart Asli</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Visual Column: Kartu Video Vertikal (9:16) -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-brand-border/80 bg-brand-card">
-                        <video
-                            id="hero-video"
-                            class="w-full h-full object-cover object-center"
-                            autoplay
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            poster="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
-                        >
-                            <source src="assets/video/hero.mp4" type="video/mp4">
-                            Browser Anda tidak mendukung pemutaran video HTML5.
-                        </video>
-
-                        <!-- Overlay Gradient Bawah agar kartu & tombol kontras -->
-                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-brand-dark/90 via-brand-dark/40 to-transparent z-10" aria-hidden="true"></div>
-
-                        <!-- Kartu Garansi Servis Terjamin (Pojok Kiri Bawah) -->
-                        <div class="absolute bottom-4 left-4 right-4 z-20 bg-brand-card/90 backdrop-blur-md p-3.5 rounded-2xl border border-brand-border/80 shadow-xl flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-wrench text-base"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">Garansi Servis Terjamin</h4>
-                                <p class="text-[11px] sm:text-xs text-slate-300 leading-snug">Pengecekan teliti, mekanik ahli &amp; ramah.</p>
-                            </div>
+                <!-- Pojok Kanan Bawah: Kartu Garansi Servis Terjamin -->
+                <div class="lg:shrink-0 flex justify-center lg:justify-end">
+                    <div class="w-full max-w-xs bg-brand-card/85 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-2xl flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-wrench text-base"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white leading-tight">Garansi Servis Terjamin</h4>
+                            <p class="mt-1 text-xs text-slate-300 leading-relaxed">Pengecekan teliti, mekanik ahli &amp; ramah untuk performa motor terbaik Anda.</p>
                         </div>
                     </div>
                 </div>
@@ -692,10 +695,10 @@
                 <!-- Col 1: Brand & Bio -->
                 <div class="space-y-4">
                     <a href="#" class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center text-white">
-                            <i class="fa-solid fa-motorcycle text-lg"></i>
+                        <div class="w-10 h-10 rounded-lg overflow-hidden border border-brand-orange/40 bg-brand-dark shadow-md shadow-brand-orange/20 shrink-0">
+                            <img src="assets/img/logo.jpg" alt="Logo GasService.id" class="w-full h-full object-cover scale-125">
                         </div>
-                        <span class="text-2xl font-extrabold text-white">Hai,<span class="text-brand-orange">Bikers</span></span>
+                        <span class="text-2xl font-extrabold text-white">Gas<span class="text-brand-orange">Service.id</span></span>
                     </a>
                     <p class="text-xs leading-relaxed text-slate-400">
                         GasService.id hadir untuk membantu pengendara merawat dan menjaga performa sepeda motor. Kami menyediakan informasi seputar servis, perbaikan mesin, kelistrikan, dan kebutuhan otomotif lainnya.
@@ -780,7 +783,7 @@
 
             <!-- Copyright & Credits -->
             <div class="pt-8 border-t border-brand-border/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <p>© 2026 Hai,Bikers / GasService.id. All rights reserved.</p>
+                <p>© 2026 GasService.id. All rights reserved.</p>
                 <p>Rebuilt with modern clean HTML5 & Tailwind CSS.</p>
             </div>
         </div>
@@ -1278,17 +1281,17 @@
                 durationString = hours > 0 ? `~${hours} Jam ${mins > 0 ? mins + ' Menit' : ''}` : `~${mins} Menit`;
             }
 
-            const message = `Halo Hai,Bikers / GasService.id! 🛵%0A%0ASaya ingin booking paket servis motor dengan jadwal terkonfirmasi:%0A- *Nama Pemesan*: ${encodeURIComponent(name)}%0A- *No. WhatsApp*: ${encodeURIComponent(phone)}%0A- *Tipe Motor*: ${encodeURIComponent(bike)}%0A- *Tanggal Servis*: ${encodeURIComponent(date)}%0A- *Jam Servis*: ${encodeURIComponent(selectedTimeSlot)} WIB (Slot Terpilih - Bebas Tabrakan)%0A%0A📦 *Paket Servis yang Dipilih (${selectedServices.length} Layanan)*:${servicesListText}%0A%0A💰 *Estimasi Total Biaya Jasa*: ${encodeURIComponent(priceString)}%0A⏱️ *Estimasi Waktu Pengerjaan*: ${encodeURIComponent(durationString)}%0A📝 *Keluhan / Catatan Tambahan*: ${encodeURIComponent(note)}%0A%0AMohon konfirmasi jadwal dan slot antreannya. Terima kasih!`;
+            const message = `Halo GasService.id! 🛵%0A%0ASaya ingin booking paket servis motor dengan jadwal terkonfirmasi:%0A- *Nama Pemesan*: ${encodeURIComponent(name)}%0A- *No. WhatsApp*: ${encodeURIComponent(phone)}%0A- *Tipe Motor*: ${encodeURIComponent(bike)}%0A- *Tanggal Servis*: ${encodeURIComponent(date)}%0A- *Jam Servis*: ${encodeURIComponent(selectedTimeSlot)} WIB (Slot Terpilih - Bebas Tabrakan)%0A%0A📦 *Paket Servis yang Dipilih (${selectedServices.length} Layanan)*:${servicesListText}%0A%0A💰 *Estimasi Total Biaya Jasa*: ${encodeURIComponent(priceString)}%0A⏱️ *Estimasi Waktu Pengerjaan*: ${encodeURIComponent(durationString)}%0A📝 *Keluhan / Catatan Tambahan*: ${encodeURIComponent(note)}%0A%0AMohon konfirmasi jadwal dan slot antreannya. Terima kasih!`;
 
             window.open(`https://wa.me/6288233284263?text=${message}`, '_blank');
             closeBookingModal();
         }
     </script>
 
-    <!-- Pastikan video hero otomatis diputar terus saat halaman dibuka -->
+    <!-- Pastikan video background hero otomatis diputar terus saat halaman dibuka -->
     <script>
         (function () {
-            const video = document.getElementById('hero-video');
+            const video = document.getElementById('hero-bg-video');
             if (!video) return;
             video.muted = true;
             const playPromise = video.play();

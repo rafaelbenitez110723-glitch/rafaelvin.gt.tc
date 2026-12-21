@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Layanan Servis & Estimasi Biaya – Hai,Bikers | GasService.id</title>
+    <title>Layanan Servis & Estimasi Biaya – GasService.id | Hai, Bikers</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -55,14 +56,14 @@
                 
                 <!-- Logo Brand -->
                 <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-darkOrange to-brand-orange flex items-center justify-center text-white shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-motorcycle text-xl"></i>
+                    <div class="w-11 h-11 rounded-xl overflow-hidden border border-brand-orange/40 bg-brand-dark shadow-lg shadow-brand-orange/25 group-hover:scale-105 group-hover:border-brand-orange transition-all shrink-0">
+                        <img src="assets/img/logo.jpg" alt="Logo GasService.id" class="w-full h-full object-cover scale-125">
                     </div>
                     <div>
                         <span class="text-2xl font-extrabold tracking-tight text-white group-hover:text-brand-orange transition-colors">
-                            Hai,<span class="text-brand-orange">Bikers</span>
+                            Gas<span class="text-brand-orange">Service.id</span>
                         </span>
-                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">GasService.id</span>
+                        <span class="block text-[10px] tracking-widest text-slate-400 font-medium uppercase -mt-1">Hai, Bikers!</span>
                     </div>
                 </a>
 
@@ -174,7 +175,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-xl mx-auto mb-12">
                 <span class="text-brand-orange text-xs font-bold uppercase tracking-wider">Standar Operasional (SOP)</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Mengapa Servis di Hai,Bikers Berbeda?</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Mengapa Servis di GasService.id Berbeda?</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
@@ -473,7 +474,7 @@
                             <div class="font-bold text-white mb-2">Item Layanan:</div>
                             <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Jumper aki drop di lokasi</div>
                             <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Penanganan darurat vanbelt putus di jalan</div>
-                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Jemput motor ke bengkel Hai,Bikers Semanggi</div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Jemput motor ke bengkel GasService.id Semanggi</div>
                         </div>
                     </div>
                     <div class="pt-4 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -508,10 +509,10 @@
                 
                 <div class="space-y-4">
                     <a href="index.html" class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-lg bg-brand-orange flex items-center justify-center text-white">
-                            <i class="fa-solid fa-motorcycle text-lg"></i>
+                        <div class="w-10 h-10 rounded-lg overflow-hidden border border-brand-orange/40 bg-brand-dark shadow-md shadow-brand-orange/20 shrink-0">
+                            <img src="assets/img/logo.jpg" alt="Logo GasService.id" class="w-full h-full object-cover scale-125">
                         </div>
-                        <span class="text-2xl font-extrabold text-white">Hai,<span class="text-brand-orange">Bikers</span></span>
+                        <span class="text-2xl font-extrabold text-white">Gas<span class="text-brand-orange">Service.id</span></span>
                     </a>
                     <p class="text-xs leading-relaxed text-slate-400">
                         GasService.id hadir untuk membantu pengendara merawat dan menjaga performa sepeda motor. Kami menyediakan informasi seputar servis, perbaikan mesin, kelistrikan, dan kebutuhan otomotif lainnya.
@@ -574,7 +575,7 @@
             </div>
 
             <div class="pt-8 border-t border-brand-border/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-                <p>© 2026 Hai,Bikers / GasService.id. All rights reserved.</p>
+                <p>© 2026 GasService.id. All rights reserved.</p>
                 <p>Katalog Layanan & Pricelist Jasa Servis.</p>
             </div>
         </div>
@@ -1150,7 +1151,7 @@
                 durationString = hours > 0 ? `~${hours} Jam ${mins > 0 ? mins + ' Menit' : ''}` : `~${mins} Menit`;
             }
 
-            const message = `Halo Hai,Bikers / GasService.id! 🛵%0A%0ASaya ingin booking paket servis motor dengan jadwal terkonfirmasi:%0A- *Nama Pemesan*: ${encodeURIComponent(name)}%0A- *No. WhatsApp*: ${encodeURIComponent(phone)}%0A- *Tipe Motor*: ${encodeURIComponent(bike)}%0A- *Tanggal Servis*: ${encodeURIComponent(date)}%0A- *Jam Servis*: ${encodeURIComponent(selectedTimeSlot)} WIB (Slot Terpilih - Bebas Tabrakan)%0A%0A📦 *Paket Servis yang Dipilih (${selectedServices.length} Layanan)*:${servicesListText}%0A%0A💰 *Estimasi Total Biaya Jasa*: ${encodeURIComponent(priceString)}%0A⏱️ *Estimasi Waktu Pengerjaan*: ${encodeURIComponent(durationString)}%0A📝 *Keluhan / Catatan Tambahan*: ${encodeURIComponent(note)}%0A%0AMohon konfirmasi jadwal dan slot antreannya. Terima kasih!`;
+            const message = `Halo GasService.id! 🛵%0A%0ASaya ingin booking paket servis motor dengan jadwal terkonfirmasi:%0A- *Nama Pemesan*: ${encodeURIComponent(name)}%0A- *No. WhatsApp*: ${encodeURIComponent(phone)}%0A- *Tipe Motor*: ${encodeURIComponent(bike)}%0A- *Tanggal Servis*: ${encodeURIComponent(date)}%0A- *Jam Servis*: ${encodeURIComponent(selectedTimeSlot)} WIB (Slot Terpilih - Bebas Tabrakan)%0A%0A📦 *Paket Servis yang Dipilih (${selectedServices.length} Layanan)*:${servicesListText}%0A%0A💰 *Estimasi Total Biaya Jasa*: ${encodeURIComponent(priceString)}%0A⏱️ *Estimasi Waktu Pengerjaan*: ${encodeURIComponent(durationString)}%0A📝 *Keluhan / Catatan Tambahan*: ${encodeURIComponent(note)}%0A%0AMohon konfirmasi jadwal dan slot antreannya. Terima kasih!`;
 
             window.open(`https://wa.me/6288233284263?text=${message}`, '_blank');
             closeBookingModal();
