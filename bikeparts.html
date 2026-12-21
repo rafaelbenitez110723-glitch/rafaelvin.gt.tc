@@ -196,38 +196,28 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Products Grid -->
-            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
                 
                 <!-- Product 1: Oli Motul 5100 -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="oli" data-name="oli motul 5100 4t 10w-40 ester 1 liter">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/oli-motul.jpg" alt="Motul 5100 4T 10W-40" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Oli & Pelumas</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="oli" data-name="oli motul 5100 4t 10w-40 ester 1 liter">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/oli-motul.jpg" alt="Motul 5100 4T 10W-40" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">Motul Official</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Motul 5100 4T 10W-40 Technosynthese (1 Liter)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Perlindungan mesin maksimal dengan teknologi Ester, tarikan enteng dan suhu mesin stabil.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Cocok: Bebek, Sport, Matic 150cc+
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Oli &amp; Pelumas · Motul</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Motul 5100 4T 10W-40 (1L)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Teknologi Ester, suhu mesin stabil untuk bebek, sport &amp; matic 150cc+.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 135.000</p>
-                                </div>
-                                <span class="text-[10px] text-emerald-400 font-semibold bg-emerald-950/60 px-2 py-0.5 rounded">100% Asli</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(1, 'Motul 5100 4T 10W-40 (1L)', 135000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 135.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(1, 'Motul 5100 4T 10W-40 (1L)', 135000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20tertarik%20beli%20Motul%205100%204T%2010W-40%20Rp135.000.%20Apakah%20stok%20tersedia%3F" target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20tertarik%20beli%20Motul%205100%204T%2010W-40%20Rp135.000.%20Apakah%20stok%20tersedia%3F" target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -235,35 +225,25 @@
                 </div>
 
                 <!-- Product 2: Roller CVT TDR Racing -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="cvt" data-name="roller cvt tdr racing teflon beat vario nmax aerox">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/roller-cvt.jpg" alt="Roller CVT TDR Racing" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Komponen CVT</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="cvt" data-name="roller cvt tdr racing teflon beat vario nmax aerox">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/roller-cvt.jpg" alt="Roller CVT TDR Racing" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">TDR Racing</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Roller CVT Teflon High Performance (Set 6 Pcs)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Material teflon tahan panas & gesekan tinggi. Akselerasi enteng dan nafas motor lebih panjang.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Ukuran: 9g, 10g, 11g, 12g, 13g
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Komponen CVT · TDR</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Roller CVT Teflon (Set 6 Pcs)</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Tahan panas &amp; gesekan. Tersedia ukuran 9g, 10g, 11g, 12g, 13g.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 95.000</p>
-                                </div>
-                                <span class="text-[10px] text-brand-orange font-semibold bg-brand-orange/10 px-2 py-0.5 rounded">Free Konsultasi Bobot</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(2, 'Roller CVT TDR Racing (Set)', 95000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 95.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(2, 'Roller CVT TDR Racing (Set)', 95000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20order%20Roller%20CVT%20TDR%20Racing%20Rp95.000.%20Tolong%20rekomendasikan%20bobot%20gram%20untuk%20motor%20saya." target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20order%20Roller%20CVT%20TDR%20Racing%20Rp95.000.%20Tolong%20rekomendasikan%20bobot%20gram%20untuk%20motor%20saya." target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -271,35 +251,25 @@
                 </div>
 
                 <!-- Product 3: V-Belt Bando / Mitsuboshi -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="cvt" data-name="vanbelt v-belt bando mitsuboshi matic honda yamaha">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/vbelt-cvt.jpg" alt="V-Belt CVT Matic" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Komponen CVT</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="cvt" data-name="vanbelt v-belt bando mitsuboshi matic honda yamaha">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/vbelt-cvt.jpg" alt="V-Belt CVT Matic" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">OEM Quality</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">V-Belt Drive Belt High-Grip (Bando / Mitsuboshi)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Karet sintetis EPDM berkualitas tinggi, tidak mudah retak, tidak selip saat tarikan kencang.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Tersedia: Beat, Vario, NMAX, Scoopy, PCX
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Komponen CVT · OEM</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">V-Belt Drive Belt High-Grip</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Karet EPDM tidak selip. Cocok untuk Beat, Vario, NMAX, Scoopy, PCX.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 120.000</p>
-                                </div>
-                                <span class="text-[10px] text-slate-400">Bisa pasang di tempat</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(3, 'V-Belt Drive Belt High-Grip', 120000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 120.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(3, 'V-Belt Drive Belt High-Grip', 120000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20tanya%20stok%20V-Belt%20CVT%20untuk%20motor%20saya.%20Harga%20Rp120.000%20bisa%20sekalian%20pasang%3F" target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20tanya%20stok%20V-Belt%20CVT%20untuk%20motor%20saya.%20Harga%20Rp120.000%20bisa%20sekalian%20pasang%3F" target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -307,35 +277,25 @@
                 </div>
 
                 <!-- Product 4: Aki Kering GS Astra GTZ5S -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="kelistrikan" data-name="aki kering gs astra gtz5s gtz6v maintenance free baterai">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/aki-motor.svg" alt="Aki Motor GS Astra" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Kelistrikan & Aki</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="kelistrikan" data-name="aki kering gs astra gtz5s gtz6v maintenance free baterai">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/aki-motor.svg" alt="Aki Motor GS Astra" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">GS Astra Original</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Aki Kering GS Astra GTZ5S Maintenance Free (12V 3.5Ah)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Aki kering siap pakai bebas perawatan. Daya starter kuat, voltase stabil, dan anti bocor.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Garansi Resmi 6 Bulan
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Kelistrikan · GS Astra</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Aki Kering GS Astra GTZ5S</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Maintenance free 12V 3.5Ah, starter kuat &amp; garansi resmi 6 bulan.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 235.000</p>
-                                </div>
-                                <span class="text-[10px] text-emerald-400 font-semibold bg-emerald-950/60 px-2 py-0.5 rounded">Free Cek Arus</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(4, 'Aki Kering GS Astra GTZ5S MF', 235000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 235.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(4, 'Aki Kering GS Astra GTZ5S MF', 235000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20beli%20Aki%20GS%20Astra%20GTZ5S%20Rp235.000.%20Tukartambah%20aki%20lama%20bisa%20kah%3F" target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20beli%20Aki%20GS%20Astra%20GTZ5S%20Rp235.000.%20Tukar%20tambah%20aki%20lama%20bisa%20kah%3F" target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -343,35 +303,25 @@
                 </div>
 
                 <!-- Product 5: Kampas Rem Daytona Superstock -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="pengereman" data-name="kampas rem daytona superstock brake pad cakram tromol">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/kampas-rem.jpg" alt="Kampas Rem Daytona" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Pengereman</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="pengereman" data-name="kampas rem daytona superstock brake pad cakram tromol">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/kampas-rem.jpg" alt="Kampas Rem Daytona" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">Daytona Racing</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Kampas Rem Cakram Daytona Superstock Non-Asbestos</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Pengereman pakem tidak berdecit, ramah piringan cakram, dan performa stabil saat basah maupun kering.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Depan & Belakang Universal
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Pengereman · Daytona</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Kampas Rem Daytona Superstock</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Non-asbestos pakem tidak berdecit, ramah cakram depan &amp; belakang.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 55.000</p>
-                                </div>
-                                <span class="text-[10px] text-slate-400">Pakem & Presisi</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(5, 'Kampas Rem Daytona Superstock', 55000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 55.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(5, 'Kampas Rem Daytona Superstock', 55000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20pesan%20Kampas%20Rem%20Daytona%20Rp55.000%20untuk%20motor%20saya." target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20pesan%20Kampas%20Rem%20Daytona%20Rp55.000%20untuk%20motor%20saya." target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -379,35 +329,25 @@
                 </div>
 
                 <!-- Product 6: Busi NGK Iridium -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="pengapian" data-name="busi ngk laser iridium spark plug api stabil bensin hemat">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/busi-iridium.jpg" alt="Busi NGK Iridium" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Busi & Pengapian</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="pengapian" data-name="busi ngk laser iridium spark plug api stabil bensin hemat">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/busi-iridium.jpg" alt="Busi NGK Iridium" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">NGK Spark Plugs</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Busi NGK Laser Iridium (CPR9EAIX-9 / CR8EIX)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Elektroda ujung jarum 0.6mm menghasilkan percikan api lebih fokus, pembakaran sempurna, dan BBM lebih efisien.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Usia Pakai Hingga 30.000 KM
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Pengapian · NGK</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Busi NGK Laser Iridium</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Elektroda jarum 0.6mm Original Japan, pembakaran optimal &amp; awet.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 115.000</p>
-                                </div>
-                                <span class="text-[10px] text-emerald-400 font-semibold bg-emerald-950/60 px-2 py-0.5 rounded">Original Japan</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(6, 'Busi NGK Laser Iridium', 115000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 115.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(6, 'Busi NGK Laser Iridium', 115000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20beli%20Busi%20NGK%20Iridium%20Rp115.000%20untuk%20motor%20saya." target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20beli%20Busi%20NGK%20Iridium%20Rp115.000%20untuk%20motor%20saya." target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -415,35 +355,25 @@
                 </div>
 
                 <!-- Product 7: Oli Gardan Gear Matic -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="oli" data-name="oli gardan gear matic motul yamalube ahm 120ml">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/oli-gardan.svg" alt="Oli Gardan Gear Matic" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Oli & Pelumas</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="oli" data-name="oli gardan gear matic motul yamalube ahm 120ml">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/oli-gardan.svg" alt="Oli Gardan Gear Matic" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">Pelumas Transmisi</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Oli Gardan Scooter Gear Oil 80W-90 (120ml)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Melumasi gear rasio motor matic, mencegah keausan gigi gardan dan meredam suara dengung.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Wajib ganti tiap 2x ganti oli mesin
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Oli &amp; Pelumas · Transmisi</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Oli Gardan Scooter 80W-90</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Isi 120ml, meredam dengung gear rasio matic. Ganti tiap 2× ganti oli.</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 25.000</p>
-                                </div>
-                                <span class="text-[10px] text-slate-400">Pelumas Gear</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(7, 'Oli Gardan Scooter Gear Oil (120ml)', 25000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 25.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(7, 'Oli Gardan Scooter Gear Oil (120ml)', 25000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20beli%20Oli%20Gardan%20Gear%20Oil%20Rp25.000." target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20beli%20Oli%20Gardan%20Gear%20Oil%20Rp25.000." target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -451,35 +381,25 @@
                 </div>
 
                 <!-- Product 8: Grease CVT High Temp -->
-                <div class="product-card bg-brand-card/70 border border-brand-border rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shadow-lg" data-category="cvt" data-name="gemuk grease cvt high temp pelumas suhu tinggi">
-                    <div class="relative bg-[#131926] p-3 flex items-center justify-center overflow-hidden h-52">
-                        <img src="assets/img/grease-cvt.jpg" alt="Grease CVT High Temp" class="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Ready Stock</span>
-                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-brand-surface/90 text-slate-300 text-[10px]">Komponen CVT</span>
+                <div class="product-card bg-brand-card border border-brand-border/80 rounded-2xl overflow-hidden hover:border-brand-orange/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-lg" data-category="cvt" data-name="gemuk grease cvt high temp pelumas suhu tinggi">
+                    <div class="relative bg-[#131926] p-5 flex items-center justify-center overflow-hidden h-52">
+                        <img src="assets/img/grease-cvt.jpg" alt="Grease CVT High Temp" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold">Ready</span>
                     </div>
-                    <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
-                        <div>
-                            <span class="text-[11px] font-semibold text-brand-orange uppercase tracking-wider">Perawatan CVT</span>
-                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors mt-0.5 leading-snug">Grease / Gemuk CVT Tahan Panas Ekstrem High-Temp</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Formula lithium complex anti meleleh pada suhu pulley tinggi, menjaga pergerakan sliding sheave tetap halus.</p>
-                            <div class="mt-2 text-[11px] text-slate-300 bg-brand-surface px-2.5 py-1 rounded-md inline-block">
-                                <i class="fa-solid fa-motorcycle text-brand-orange mr-1"></i> Isi Sepasang (Primary & Secondary)
-                            </div>
+                    <div class="p-5 flex flex-col flex-grow justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-medium text-brand-orange">Komponen CVT · High-Temp</span>
+                            <h3 class="text-base font-bold text-white group-hover:text-brand-orange transition-colors leading-snug">Grease / Gemuk CVT High-Temp</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">Lithium complex anti meleleh, isi sepasang (Primary &amp; Secondary).</p>
                         </div>
-                        <div class="pt-3 border-t border-brand-border/60">
-                            <div class="flex items-baseline justify-between mb-3">
-                                <div>
-                                    <span class="text-xs text-slate-400">Harga Satuan</span>
-                                    <p class="text-lg font-extrabold text-white">Rp 20.000</p>
-                                </div>
-                                <span class="text-[10px] text-slate-400">Anti Meleleh</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(8, 'Grease CVT High Temp (Sepasang)', 20000)" class="w-full py-2 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
-                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> +Keranjang
+                        <div class="pt-4 border-t border-brand-border/60 space-y-3">
+                            <p class="text-lg font-extrabold text-white">Rp 20.000</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="addToCart(8, 'Grease CVT High Temp (Sepasang)', 20000)" class="flex-1 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-border text-slate-200 hover:text-white text-xs font-semibold border border-brand-border flex items-center justify-center gap-1.5 transition-colors">
+                                    <i class="fa-solid fa-cart-plus text-brand-orange"></i> Keranjang
                                 </button>
-                                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Saya%20mau%20order%20Grease%20CVT%20High%20Temp%20Rp20.000." target="_blank" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-md">
-                                    <i class="fa-brands fa-whatsapp"></i> Pesan WA
+                                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Saya%20mau%20order%20Grease%20CVT%20High%20Temp%20Rp20.000." target="_blank" aria-label="Pesan via WhatsApp" title="Pesan via WhatsApp" class="w-10 h-10 shrink-0 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center transition-colors shadow-md">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
                                 </a>
                             </div>
                         </div>
@@ -493,7 +413,7 @@
                 <i class="fa-solid fa-box-open text-5xl text-slate-600"></i>
                 <h4 class="text-lg font-bold text-white">Suku Cadang Tidak Ditemukan</h4>
                 <p class="text-sm text-slate-400 max-w-md mx-auto">Kami mungkin memiliki stok sparepart yang Anda cari di gudang bengkel. Silakan tanyakan langsung ke mekanik kami via WhatsApp.</p>
-                <a href="https://wa.me/6288233284263?text=Halo%20Hai%2CBikers!%20Apakah%20bisa%20cek%20ketersediaan%20sparepart%20khusus%20untuk%20motor%20saya%3F" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange text-white text-xs font-bold shadow-lg">
+                <a href="https://wa.me/6288233284263?text=Halo%20GasService.id!%20Apakah%20bisa%20cek%20ketersediaan%20sparepart%20khusus%20untuk%20motor%20saya%3F" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-orange text-white text-xs font-bold shadow-lg">
                     <i class="fa-brands fa-whatsapp text-sm"></i> Tanyakan Stok Khusus
                 </a>
             </div>
